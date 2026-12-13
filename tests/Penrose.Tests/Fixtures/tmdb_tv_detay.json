@@ -1,0 +1,360 @@
+{
+ "adult": false,
+ "backdrop_path": "/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+ "episode_run_time": [],
+ "first_air_date": "2022-08-21",
+ "genres": [
+  {
+   "id": 10765,
+   "name": "Bilim Kurgu & Fantazi"
+  },
+  {
+   "id": 18,
+   "name": "Dram"
+  },
+  {
+   "id": 10759,
+   "name": "Aksiyon & Macera"
+  }
+ ],
+ "homepage": "https://www.hbo.com/content/house-of-the-dragon",
+ "id": 94997,
+ "in_production": true,
+ "languages": [
+  "en"
+ ],
+ "last_air_date": "2026-08-09",
+ "last_episode_to_air": {
+  "id": 7196571,
+  "name": "Tumbleton İhanetleri",
+  "overview": "Değişen ittifaklar, savaşı geri dönülemez şekilde yeniden şekillendirirken Rhaenyra'nın kuvvetleri Tumbleton çevresinde toplanır ve her iki taraf da üstünlüğü ele geçirmek için mücadele eder.",
+  "vote_average": 7.342,
+  "vote_count": 73,
+  "air_date": "2026-08-09",
+  "episode_number": 8,
+  "episode_type": "finale",
+  "production_code": "",
+  "runtime": 71,
+  "season_number": 3,
+  "show_id": 94997,
+  "still_path": "/3307RKThwUvOoa0h8nhbMYZNpEd.jpg"
+ },
+ "name": "House of the Dragon",
+ "next_episode_to_air": null,
+ "number_of_episodes": 26,
+ "number_of_seasons": 3,
+ "origin_country": [
+  "US"
+ ],
+ "original_language": "en",
+ "original_name": "House of the Dragon",
+ "overview": "George R.R. Martin'in \"Fire & Blood\" adlı eserinden uyarlanan ve Game of Thrones'taki olaylardan 200 yıl öncesini konu alan dizi, Targaryen Hanesi'nin gücünün zirvesinde olduğu dönemde bir iç veraset savaşını anlatıyor.",
+ "popularity": 82.4225,
+ "poster_path": "/6YM292PX2gSIBk16hufmlGT3iQW.jpg",
+ "seasons": [
+  {
+   "air_date": "2022-08-21",
+   "episode_count": 89,
+   "id": 309556,
+   "name": "Özel Gösterim",
+   "overview": "",
+   "poster_path": "/n9z5p7psbfhLsaRyUrv0jrNCbh0.jpg",
+   "season_number": 0,
+   "vote_average": 0.0
+  },
+  {
+   "air_date": "2022-08-21",
+   "episode_count": 10,
+   "id": 134965,
+   "name": "1. Sezon",
+   "overview": "Game of Thrones'tan yaklaşık 200 yıl öncesinde geçen bu dizi, Ejderhaların Dansı olarak bilinen Targaryen iç savaşına yol açan olayları ele alıyor. Kral I. Viserys Targaryen'in kızı Prenses Rhaenyra'yı Demir Taht'ın varisi ilan etmesi, yerleşik gelenekleri yıkarak diyardaki gerilimi ateşliyor. Viserys'in ikinci eşi Kraliçe Alicent Hightower’ın, oğlu Aegon’ın taht üzerindeki iddiasını öne sürmesiyle birlikte saray ikiye bölünüyor. Siyasi entrikalar, değişen ittifaklar ve kişisel ihanetler; Targaryen hanedanını parçalamakla tehdit eden, kapıdaki büyük bir çatışmaya zemin hazırlıyor.",
+   "poster_path": "/lx6hsqWXq4aVrXPjCqnMHFrGL5u.jpg",
+   "season_number": 1,
+   "vote_average": 7.5
+  },
+  {
+   "air_date": "2024-06-16",
+   "episode_count": 8,
+   "id": 368014,
+   "name": "2. Sezon",
+   "overview": "Rhaenyra ve II. Aegon Demir Taht üzerindeki hak iddialarını ortaya koyarken Ejderhaların Dansı patlak veriyor ve Westeros’u acımasız bir iç savaşın içine sürüklüyor. Her iki taraf da üstünlük kurmak için ejderhaları ve orduları devreye sokarken; bu sezon sadakat, güç ve aile kavramlarının karmaşıklığını odağına alıyor. Çatışmayı iyice tırmandıran Prens Jaehaerys'in trajik suikastı ile Daemon Targaryen ve Alicent Hightower gibi kilit aktörler arasındaki değişen dinamikler, sezonun öne çıkan dönüm noktaları arasında yer alıyor. Savaş şiddetlendikçe diyar; hırsın yıkıcı sonuçlarına ve veraset anlaşmazlıklarının ağır bedeline tanıklık ediyor.",
+   "poster_path": "/lZwxqNWnT1dRl76ry6BM0FPqCUg.jpg",
+   "season_number": 2,
+   "vote_average": 7.0
+  },
+  {
+   "air_date": "2026-06-21",
+   "episode_count": 8,
+   "id": 449260,
+   "name": "3. Sezon",
+   "overview": "Siyah ve Yeşil cepheler Demir Taht için topyekun ve amansız bir mücadeleye tutuşurken, hanedan savaşı da yıkıcı zirvesine ulaşıyor. Bu sezon; geçmişteki ihanetlerin ve dizginlenemeyen hırsın Westeros'u kimsenin güvende kalmadığı yalın bir şiddet çağına sürüklediği, diplomasinin tamamen çöküşünü odağına alıyor. Her iki tarafa da trajik kayıplar verdiren, denizlerde ve göklerde yaşanan kanlı Boğaz Savaşı ile Kraliçe Rhaenyra'nın, merhametli yapısını bir kenara bırakarak tavizsiz bir hükümranlık arayışına girdiği radikal dönüşümü, sezonun öne çıkan dönüm noktaları arasında yer alıyor. Ejderhalar ve ordular diyarın dört bir yanında çarpışırken Westeros, mutlak gücün yıkıcı sonuçlarına ve topyekun savaşın korkunç bedeline tanıklık ediyor.",
+   "poster_path": "/iUuxYgkH0HOvxFTPJDBq7UeUEly.jpg",
+   "season_number": 3,
+   "vote_average": 6.9
+  }
+ ],
+ "softcore": false,
+ "status": "Returning Series",
+ "tagline": "Targaryen Hanesi'nin saltanatı başlıyor!",
+ "type": "Scripted",
+ "vote_average": 8.37,
+ "vote_count": 7388,
+ "credits": {
+  "cast": [
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 136532,
+    "known_for_department": "Acting",
+    "name": "Matt Smith",
+    "original_name": "Matt Smith",
+    "popularity": 4.1121,
+    "profile_path": "/wxMdHj4UA6LgIU5MiA7CKySZeVU.jpg",
+    "character": "Prince Daemon Targaryen",
+    "credit_id": "6352ee17a843c10091b281ff",
+    "order": 0
+   },
+   {
+    "adult": false,
+    "gender": 3,
+    "id": 2121005,
+    "known_for_department": "Acting",
+    "name": "Emma D'Arcy",
+    "original_name": "Emma D'Arcy",
+    "popularity": 3.6294,
+    "profile_path": "/9Zlmb7VmtVCxkLq5yqFFRRxCaED.jpg",
+    "character": "Queen Rhaenyra Targaryen",
+    "credit_id": "69827ff0d3302013da620d81",
+    "order": 2
+   },
+   {
+    "adult": false,
+    "gender": 1,
+    "id": 1173984,
+    "known_for_department": "Acting",
+    "name": "Olivia Cooke",
+    "original_name": "Olivia Cooke",
+    "popularity": 6.0804,
+    "profile_path": "/wf71ctooNlVmiT8dxx0QmRAzyiX.jpg",
+    "character": "Queen Alicent Hightower",
+    "credit_id": "698280128d28eb71e0383509",
+    "order": 3
+   }
+  ]
+ },
+ "watch/providers": {
+  "results": {
+   "TR": {
+    "link": "https://www.themoviedb.org/tv/94997-house-of-the-dragon/watch?locale=TR",
+    "flatrate": [
+     {
+      "logo_path": "/ck9ropbn6okqSdtgxGkkvMMgtSe.png",
+      "provider_id": 1904,
+      "provider_name": "TV+",
+      "display_priority": 10
+     },
+     {
+      "logo_path": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
+      "provider_id": 1899,
+      "provider_name": "HBO Max",
+      "display_priority": 30
+     }
+    ]
+   },
+   "US": {
+    "link": "https://www.themoviedb.org/tv/94997-house-of-the-dragon/watch?locale=US",
+    "buy": [
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 13
+     },
+     {
+      "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+      "provider_id": 3,
+      "provider_name": "Google Play Movies",
+      "display_priority": 26
+     },
+     {
+      "logo_path": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+      "provider_id": 7,
+      "provider_name": "Fandango At Home",
+      "display_priority": 43
+     }
+    ],
+    "flatrate": [
+     {
+      "logo_path": "/64fLWeSyZ1KQZhIdvTdy4QHeWty.png",
+      "provider_id": 1825,
+      "provider_name": "HBO Max Amazon Channel",
+      "display_priority": 16
+     },
+     {
+      "logo_path": "/6qPtM96UZkt3Bu4ZFPsDeHFWUZ2.png",
+      "provider_id": 486,
+      "provider_name": "Spectrum On Demand",
+      "display_priority": 125
+     },
+     {
+      "logo_path": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
+      "provider_id": 1899,
+      "provider_name": "HBO Max",
+      "display_priority": 156
+     }
+    ]
+   }
+  }
+ },
+ "recommendations": {
+  "page": 1,
+  "results": [
+   {
+    "adult": false,
+    "backdrop_path": "/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+    "genre_ids": [
+     10765,
+     18,
+     10759
+    ],
+    "id": 1399,
+    "origin_country": [
+     "US"
+    ],
+    "original_language": "en",
+    "original_name": "Game of Thrones",
+    "overview": "Dokuz soylu aile Westeros ve Demir Taht'ın kontrolü için mücadele ederken, Duvar'ın ötesinde kadim bir tehdit uyanmaya başlıyor.",
+    "popularity": 199.205,
+    "poster_path": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+    "first_air_date": "2011-04-17",
+    "softcore": false,
+    "name": "Game of Thrones",
+    "vote_average": 8.476,
+    "vote_count": 28339,
+    "media_type": "tv"
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/wsYqM5sRdWglejqm8MugRDRp7D.jpg",
+    "genre_ids": [
+     10765,
+     10759,
+     16
+    ],
+    "id": 118956,
+    "origin_country": [
+     "US"
+    ],
+    "original_language": "en",
+    "original_name": "DOTA: Dragon's Blood",
+    "overview": "Çevrimiçi bir oyundan uyarlanan bu epik fantezide, aklı karışık ancak cesur bir Ejderha Şövalyesi ölümcül bir iblisi durdurmak için ejderha gücünü kullanmak zorundadır.",
+    "popularity": 22.397,
+    "poster_path": "/s1wP1YeQS9fgSHiXZ3yJb2ufB2D.jpg",
+    "first_air_date": "2021-03-25",
+    "softcore": false,
+    "name": "DOTA: Ejder'in Kanı",
+    "vote_average": 7.715,
+    "vote_count": 498,
+    "media_type": "tv"
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/foGkPxpw9h8zln81j63mix5B7m8.jpg",
+    "genre_ids": [
+     10765,
+     10759
+    ],
+    "id": 71912,
+    "origin_country": [
+     "US"
+    ],
+    "original_language": "en",
+    "original_name": "The Witcher",
+    "overview": "Mutasyona uğramış bir canavar avcısı olan Rivyalı Geralt, insanların çoğunlukla yaratıklardan daha uğursuz olduğu, karmaşa içindeki bir dünyada kaderine doğru yol alıyor.",
+    "popularity": 72.6865,
+    "poster_path": "/AoGsDM02UVt0npBA8OvpDcZbaMi.jpg",
+    "first_air_date": "2019-12-20",
+    "softcore": false,
+    "name": "The Witcher",
+    "vote_average": 7.872,
+    "vote_count": 7085,
+    "media_type": "tv"
+   }
+  ],
+  "total_pages": 26,
+  "total_results": 519
+ },
+ "similar": {
+  "page": 1,
+  "results": [
+   {
+    "adult": false,
+    "backdrop_path": "/t8JsbycqFbAabXQmc1cKrdLzyl6.jpg",
+    "genre_ids": [
+     18
+    ],
+    "id": 216927,
+    "origin_country": [
+     "TH"
+    ],
+    "original_language": "th",
+    "original_name": "รักโคตรๆ โหดอย่างมึง",
+    "overview": "",
+    "popularity": 2.9563,
+    "poster_path": "/kmb4iUlt8hjHW7fkqL42oUumTqD.jpg",
+    "first_air_date": "2023-03-04",
+    "softcore": false,
+    "name": "รักโคตรๆ โหดอย่างมึง",
+    "vote_average": 7.5,
+    "vote_count": 12
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/jlg2f1kfPIokhdQtZlP0DcI9dG1.jpg",
+    "genre_ids": [
+     10765,
+     18
+    ],
+    "id": 216937,
+    "origin_country": [
+     "TH"
+    ],
+    "original_language": "th",
+    "original_name": "ดาวบริวาร",
+    "overview": "",
+    "popularity": 2.6039,
+    "poster_path": "/jHeQhPlwuWfIxzJowyLBJo1qC.jpg",
+    "first_air_date": "2024-09-03",
+    "softcore": false,
+    "name": "ดาวบริวาร",
+    "vote_average": 7.409,
+    "vote_count": 22
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/iZrLK8iOHvYB9EKHx3AqT51fteR.jpg",
+    "genre_ids": [
+     10759,
+     18,
+     10765
+    ],
+    "id": 216943,
+    "origin_country": [
+     "CN"
+    ],
+    "original_language": "zh",
+    "original_name": "少年歌行",
+    "overview": "",
+    "popularity": 10.4655,
+    "poster_path": "/hauiCvGKenZEeVasznun04jETVA.jpg",
+    "first_air_date": "2022-12-26",
+    "softcore": false,
+    "name": "少年歌行",
+    "vote_average": 8.04,
+    "vote_count": 25
+   }
+  ],
+  "total_pages": 1001,
+  "total_results": 20001
+ }
+}

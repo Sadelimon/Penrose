@@ -1,0 +1,80 @@
+{
+ "id": 134965,
+ "_id": "5db952cca1d3320014e91171",
+ "air_date": "2022-08-21",
+ "episodes": [
+  {
+   "air_date": "2022-08-21",
+   "episode_number": 1,
+   "episode_type": "standard",
+   "id": 1971015,
+   "name": "Ejderha'nın Varisleri",
+   "overview": "Viserys, ikinci çocuğunun doğumunu kutlamak için bir turnuva düzenler. Rhaenyra, Kızıl Kale’ye dönen amcası Daemon’ı karşılar.",
+   "production_code": "",
+   "runtime": 66,
+   "season_number": 1,
+   "show_id": 94997,
+   "still_path": "/3oumSnkavc4pcMFvPbgWDUTclNb.jpg",
+   "vote_average": 7.642,
+   "vote_count": 278
+  },
+  {
+   "air_date": "2022-08-28",
+   "episode_number": 2,
+   "episode_type": "standard",
+   "id": 3846963,
+   "name": "Serseri Prens",
+   "overview": "Rhaenyra, Küçük Konsey'de haddini aşar. Viserys’e evlilik yoluyla halefiyeti güvence altına alması için baskı yapılırken, Daemon niyetini açıklar.",
+   "production_code": "",
+   "runtime": 54,
+   "season_number": 1,
+   "show_id": 94997,
+   "still_path": "/vJfVCJ3ZgVUfbUZBoeHdLVeJzjL.jpg",
+   "vote_average": 7.395,
+   "vote_count": 209
+  },
+  {
+   "air_date": "2022-09-04",
+   "episode_number": 3,
+   "episode_type": "standard",
+   "id": 3846964,
+   "name": "Adının İkincisi",
+   "overview": "Daemon ve Deniz Yılanı, Yengeç Besleyen ile savaşır. Diyar, Aegon'un ikinci ad gününü kutlarken Rhaenyra, evlilik ihtimaliyle karşı karşıya kalır.",
+   "production_code": "",
+   "runtime": 63,
+   "season_number": 1,
+   "show_id": 94997,
+   "still_path": "/fP1HCPFgwfXCcGHhjhgf0sndWAH.jpg",
+   "vote_average": 7.505,
+   "vote_count": 197
+  },
+  {
+   "air_date": "2022-09-11",
+   "episode_number": 4,
+   "episode_type": "standard",
+   "id": 3846965,
+   "name": "Dar Denizin Kralı",
+   "overview": "Rhaenyra’nın Westeros turunu yarıda kesmesinin ardından Daemon, hava karardıktan sonra prensesi İpek Sokağı’yla tanıştırır.",
+   "production_code": "",
+   "runtime": 62,
+   "season_number": 1,
+   "show_id": 94997,
+   "still_path": "/seAT8vNFXl0p2pfvyMWkTMOOHVE.jpg",
+   "vote_average": 7.27,
+   "vote_count": 187
+  }
+ ],
+ "name": "1. Sezon",
+ "networks": [
+  {
+   "id": 49,
+   "logo_path": "/tuomPhY2UtuPTqqFnKMVHvSb724.png",
+   "name": "HBO",
+   "origin_country": "US"
+  }
+ ],
+ "overview": "Game of Thrones'tan yaklaşık 200 yıl öncesinde geçen bu dizi, Ejderhaların Dansı olarak bilinen Targaryen iç savaşına yol açan olayları ele alıyor. Kral I. Viserys Targaryen'in kızı Prenses Rhaenyra'yı Demir Taht'ın varisi ilan etmesi, yerleşik gelenekleri yıkarak diyardaki gerilimi ateşliyor. Viserys'in ikinci eşi Kraliçe Alicent Hightower’ın, oğlu Aegon’ın taht üzerindeki iddiasını öne sürmesiyle birlikte saray ikiye bölünüyor. Siyasi entrikalar, değişen ittifaklar ve kişisel ihanetler; Targaryen hanedanını parçalamakla tehdit eden, kapıdaki büyük bir çatışmaya zemin hazırlıyor.",
+ "poster_path": "/lx6hsqWXq4aVrXPjCqnMHFrGL5u.jpg",
+ "season_number": 1,
+ "vote_average": 7.5
+}

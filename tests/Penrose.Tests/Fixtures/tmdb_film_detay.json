@@ -1,0 +1,355 @@
+{
+ "adult": false,
+ "backdrop_path": "/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+ "budget": 160000000,
+ "genres": [
+  {
+   "id": 28,
+   "name": "Aksiyon"
+  },
+  {
+   "id": 878,
+   "name": "Bilim-Kurgu"
+  },
+  {
+   "id": 80,
+   "name": "Suç"
+  }
+ ],
+ "homepage": "http://inceptionmovie.warnerbros.com/",
+ "id": 27205,
+ "imdb_id": "tt1375666",
+ "origin_country": [
+  "US",
+  "GB"
+ ],
+ "original_language": "en",
+ "original_title": "Inception",
+ "overview": "Hedeflerinin bilinçaltına sızarak kurumsal casusluk yapan yetenekli bir hırsız olan Cobb'a, imkansız olduğu düşünülen bir görev karşılığında eski hayatını geri kazanma şansı sunulur: Başka birinin fikrini hedefin bilinçaltına yerleştirme işlemi olan \"başlangıç.\"",
+ "popularity": 62.746,
+ "poster_path": "/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
+ "release_date": "2010-07-15",
+ "revenue": 839030630,
+ "runtime": 148,
+ "softcore": false,
+ "status": "Released",
+ "tagline": "Aklınız suç mahallidir.",
+ "title": "Başlangıç",
+ "video": false,
+ "vote_average": 8.373,
+ "vote_count": 41002,
+ "credits": {
+  "cast": [
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 6193,
+    "known_for_department": "Acting",
+    "name": "Leonardo DiCaprio",
+    "original_name": "Leonardo DiCaprio",
+    "popularity": 9.3529,
+    "profile_path": "/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+    "cast_id": 1,
+    "character": "Dom Cobb",
+    "credit_id": "52fe4534c3a368484e04de03",
+    "order": 0
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 24045,
+    "known_for_department": "Acting",
+    "name": "Joseph Gordon-Levitt",
+    "original_name": "Joseph Gordon-Levitt",
+    "popularity": 6.5734,
+    "profile_path": "/z2FA8js799xqtfiFjBTicFYdfk.jpg",
+    "cast_id": 3,
+    "character": "Arthur",
+    "credit_id": "52fe4534c3a368484e04de0b",
+    "order": 1
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 3899,
+    "known_for_department": "Acting",
+    "name": "Ken Vatanabe",
+    "original_name": "渡辺謙",
+    "popularity": 4.0057,
+    "profile_path": "/AqK1DSCibb8VuMO6t5qH1LVMIYG.jpg",
+    "cast_id": 2,
+    "character": "Saito",
+    "credit_id": "52fe4534c3a368484e04de07",
+    "order": 2
+   }
+  ]
+ },
+ "watch/providers": {
+  "results": {
+   "TR": {
+    "link": "https://www.themoviedb.org/movie/27205-inception/watch?locale=TR",
+    "buy": [
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 7
+     }
+    ],
+    "rent": [
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 7
+     }
+    ],
+    "flatrate": [
+     {
+      "logo_path": "/ck9ropbn6okqSdtgxGkkvMMgtSe.png",
+      "provider_id": 1904,
+      "provider_name": "TV+",
+      "display_priority": 10
+     },
+     {
+      "logo_path": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
+      "provider_id": 1899,
+      "provider_name": "HBO Max",
+      "display_priority": 30
+     }
+    ]
+   },
+   "US": {
+    "link": "https://www.themoviedb.org/movie/27205-inception/watch?locale=US",
+    "ads": [
+     {
+      "logo_path": "/ieJ55scAVrvboTpeJcZa3JlLIrS.png",
+      "provider_id": 457,
+      "provider_name": "VIX ",
+      "display_priority": 81
+     }
+    ],
+    "buy": [
+     {
+      "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+      "provider_id": 10,
+      "provider_name": "Amazon Video",
+      "display_priority": 12
+     },
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 13
+     },
+     {
+      "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+      "provider_id": 3,
+      "provider_name": "Google Play Movies",
+      "display_priority": 26
+     },
+     {
+      "logo_path": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+      "provider_id": 192,
+      "provider_name": "YouTube",
+      "display_priority": 27
+     },
+     {
+      "logo_path": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+      "provider_id": 7,
+      "provider_name": "Fandango At Home",
+      "display_priority": 43
+     }
+    ],
+    "rent": [
+     {
+      "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+      "provider_id": 10,
+      "provider_name": "Amazon Video",
+      "display_priority": 12
+     },
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 13
+     },
+     {
+      "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+      "provider_id": 3,
+      "provider_name": "Google Play Movies",
+      "display_priority": 26
+     },
+     {
+      "logo_path": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+      "provider_id": 192,
+      "provider_name": "YouTube",
+      "display_priority": 27
+     },
+     {
+      "logo_path": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+      "provider_id": 7,
+      "provider_name": "Fandango At Home",
+      "display_priority": 43
+     },
+     {
+      "logo_path": "/6qPtM96UZkt3Bu4ZFPsDeHFWUZ2.png",
+      "provider_id": 486,
+      "provider_name": "Spectrum On Demand",
+      "display_priority": 125
+     },
+     {
+      "logo_path": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
+      "provider_id": 538,
+      "provider_name": "Plex",
+      "display_priority": 130
+     }
+    ]
+   }
+  }
+ },
+ "recommendations": {
+  "page": 1,
+  "results": [
+   {
+    "adult": false,
+    "backdrop_path": "/rdlXnumaarKFHQ4rB8YBWINEeuE.jpg",
+    "genre_ids": [
+     28,
+     878,
+     53
+    ],
+    "id": 9620,
+    "title": "Hesaplaşma",
+    "original_language": "en",
+    "original_title": "Paycheck",
+    "overview": "Michael Jennings dünyanın en iyi mühendislerinden biridir. ürün geliştirme deprtmanında çalışan Michael Jennings ürünleri geliştirdikden sonra hafızasını sildirmektedir.Michael Jennings bu sefer 3 yıl sürecek bir işe girmiştir. projenin ne olduğunu kimse bilmemektedir. Michael Jennings bu işin sonunda yüklü bir miktar para alacaktır. parasına almaya giden jennings tüm parasını 20 parça basit eşya karşısında bağışladığını duyduğunda şok yaşar. ama bu 20 parça eşya onun hayatını değiştirecektir.",
+    "popularity": 7.1589,
+    "poster_path": "/h0BWaPnWYXwbCXF69DxS0YWcVy2.jpg",
+    "release_date": "2003-12-25",
+    "softcore": false,
+    "video": false,
+    "vote_average": 6.232,
+    "vote_count": 2207,
+    "media_type": "movie"
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/pVVobDO8cezhVPvwD6EBUN0g3mt.jpg",
+    "genre_ids": [
+     14,
+     28,
+     878
+    ],
+    "id": 353491,
+    "title": "Kara Kule",
+    "original_language": "en",
+    "original_title": "The Dark Tower",
+    "overview": "Roland Deschain, bütün evreni bir arada tutan Kara Kule'nin yok olmasını engellemek için Siyah Giyen Adam olarak bilinen Walter O'dim'e karşı sürdürdüğü, sonsuz bir savaş içinde esir kalmıştır. Dünya'nın kaderinin pamuk ipliğine bağlı olduğu, iyi ve kötünün ters düştüğü bu son savaşta Roland, kaleyi Siyah Giyen Adam'dan koruyacak tek kişidir.",
+    "popularity": 9.6906,
+    "poster_path": "/1RFIlciWz4mBrTIxqnuVifOMJo1.jpg",
+    "release_date": "2017-08-03",
+    "softcore": false,
+    "video": false,
+    "vote_average": 5.817,
+    "vote_count": 5800,
+    "media_type": "movie"
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/uQ5xARQz6BiKlppKCBnKmkfW76m.jpg",
+    "genre_ids": [
+     878,
+     28,
+     12,
+     53
+    ],
+    "id": 13455,
+    "title": "Darbe",
+    "original_language": "en",
+    "original_title": "Push",
+    "overview": "Telekinetik ve durugörü yeteneği olan ve Çin’de yaşayan bir grup Amerikalı, Beijing’deki hükümet görevlilerinden saklanmaktadır. Artık rahat bırakılmaları için farklı yeteneklerini bir arada kullanacakları son bir görevi yerine getirmeleri gerekmektedir.",
+    "popularity": 6.4434,
+    "poster_path": "/fHStfRjQGstuqtUz4Q22lbFU58M.jpg",
+    "release_date": "2009-02-04",
+    "softcore": false,
+    "video": false,
+    "vote_average": 6.149,
+    "vote_count": 2563,
+    "media_type": "movie"
+   }
+  ],
+  "total_pages": 15,
+  "total_results": 293
+ },
+ "similar": {
+  "page": 1,
+  "results": [
+   {
+    "adult": false,
+    "backdrop_path": "/xt9ORdxwAk42xNpGuH0fN9pLcE5.jpg",
+    "genre_ids": [
+     35,
+     18,
+     80
+    ],
+    "id": 26771,
+    "title": "That Sinking Feeling",
+    "original_language": "en",
+    "original_title": "That Sinking Feeling",
+    "overview": "",
+    "popularity": 0.7252,
+    "poster_path": "/kOyW53nAqEY7V2PXuWWV9flWsxD.jpg",
+    "release_date": "1980-10-01",
+    "softcore": false,
+    "video": false,
+    "vote_average": 6.147,
+    "vote_count": 34
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/mtrfLUfUoQunolDhmQy0GfbRclC.jpg",
+    "genre_ids": [
+     14,
+     12,
+     28
+    ],
+    "id": 27022,
+    "title": "Sihirbazın Çırağı",
+    "original_language": "en",
+    "original_title": "The Sorcerer's Apprentice",
+    "overview": "Bu epik fantastik filmde Dave (Baruchel), Balthazar Blake adında tuhaf biri (Cage) aniden hayatına girdiğinde fizik dersinden geçmeye çalışan ve rüyalarının kızı Becky’den (Palmer) randevu koparmaya çalışan bir üniversite öğrencisidir. Balthazar’ın günümüzde bir sihirbaz olduğu ortaya çıkar, aynı güce sahip hatta kendi gücünü aşan birini bulmak için uzun süredir arama yapmaktadır. Ancak kötü bir kişi olan ve uzun zamandır rakibi olan, Maxim Horvath (Molina), sadece Blake ve Dave’i değil tüm New York şehrini tehdit eder, bahtsız Dave gönülsüz de olsa Balthazar’ın koruması altına girer, Dave’e hızlı bir sihirbazlık sanatı ve bilimi eğitimi verir. Bu alışılmadık ortakların, Horvath ve karanlığın güçleri günümüz Manhattan’ını mahvetmeden önce birlikte durdurması gerekmektedir.",
+    "popularity": 8.6178,
+    "poster_path": "/kzg290c0G1MwRL5n3MWGizwNcSg.jpg",
+    "release_date": "2010-07-13",
+    "softcore": false,
+    "video": false,
+    "vote_average": 6.146,
+    "vote_count": 5478
+   },
+   {
+    "adult": false,
+    "backdrop_path": "/tyxq6nV8hBqWdw0ht90h33koyuf.jpg",
+    "genre_ids": [
+     35,
+     878,
+     18
+    ],
+    "id": 26889,
+    "title": "The Brother from Another Planet",
+    "original_language": "en",
+    "original_title": "The Brother from Another Planet",
+    "overview": "",
+    "popularity": 1.974,
+    "poster_path": "/jsIKSThUHCjWXzLCp7YV3LZAzZN.jpg",
+    "release_date": "1984-09-07",
+    "softcore": false,
+    "video": false,
+    "vote_average": 6.7,
+    "vote_count": 104
+   }
+  ],
+  "total_pages": 1001,
+  "total_results": 20001
+ }
+}

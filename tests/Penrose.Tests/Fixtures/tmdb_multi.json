@@ -1,0 +1,200 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/fmFsm4dq02k2Xxs7M887unPAiXd.jpg",
+   "genre_ids": [
+    18,
+    10765,
+    10766
+   ],
+   "id": 2883,
+   "name": "Dark Shadows",
+   "original_language": "en",
+   "original_name": "Dark Shadows",
+   "overview": "1966'dan 71'e beş yıl ekranda kalan Dark Shadows filmi, aynı isimli Tim Burton filmine ilham kaynağı olmuştur.. Gotik bir vampir hikayesinin anlatıldığı dizide, vampirlerin yanısıra kurtadamlar, cadılar ve büyücülerle çevrili bir dünyanın sınırları da çizilir. Zengin ve çapkın bir vampir olan Barnabas, kıskanç bir cadı tarafından lanetlenip 200 yıl toprak altında kalktıktan sonra; intikam için geri döner...",
+   "popularity": 158.2018,
+   "poster_path": "/eRtnI7qTJIiPUmlY3J8TTM3jlT7.jpg",
+   "first_air_date": "1966-06-27",
+   "softcore": false,
+   "vote_average": 7.282,
+   "vote_count": 101,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  },
+  {
+   "id": 12345,
+   "media_type": "person",
+   "name": "Dark Kişi",
+   "known_for_department": "Acting"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/zhihynIi856HxqkZCVTZ94aXeY5.jpg",
+   "genre_ids": [
+    10759,
+    18
+   ],
+   "id": 108847,
+   "name": "AEW Dark",
+   "original_language": "en",
+   "original_name": "AEW Dark",
+   "overview": "",
+   "popularity": 83.1496,
+   "poster_path": "/ir0wYEhfGkpjHtrZ1ULUc1gx7AI.jpg",
+   "first_air_date": "2019-10-08",
+   "softcore": false,
+   "vote_average": 6.158,
+   "vote_count": 19,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/3jDXL4Xvj3AzDOF6UH1xeyHW8MH.jpg",
+   "genre_ids": [
+    80,
+    18,
+    10765,
+    9648
+   ],
+   "id": 70523,
+   "name": "Dark",
+   "original_language": "de",
+   "original_name": "Dark",
+   "overview": "Bir çocuğun kaybolması, dört aileyi hummalı bir cevap arayışına iter. Bu arayışları, üç nesli kapsayan akıl almaz bir gizemi ortaya çıkarmalarına neden olur.",
+   "popularity": 52.2264,
+   "poster_path": "/iZjXCicy63skS2hov8ZcemRvGj0.jpg",
+   "first_air_date": "2017-12-01",
+   "softcore": false,
+   "vote_average": 8.4,
+   "vote_count": 8065,
+   "media_type": "tv",
+   "origin_country": [
+    "DE"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/t8KjRqfOqNx14cHLwARjR08bjeb.jpg",
+   "genre_ids": [
+    10765,
+    18,
+    10759
+   ],
+   "id": 68507,
+   "name": "His Dark Materials",
+   "original_language": "en",
+   "original_name": "His Dark Materials",
+   "overview": "His Dark Materials, paralel evrenlerde hareket edebilen iki çocuğun hikayesini konu ediniyor. Dizi konu itibariyle paralel evrenlere geçiş yapabilen iki çocuğun maceralarını ekrana getirecek; roman serisinin ilk kitabından uyarlanan ilk sezonda, başka bir dünyadan gelen Lyra’yı izleyeceğiz. Arkadaşı kaçırıldıktan sonra onu bulmak için harekete geçen Lyra, şeytani bir komplonun ortasında kalır. Bu esnada karşılaştığı Will ile birlikte, sıra dışı varlıklara karşı mücadele edecekleri fantastik bir yolculuğa atılırlar.",
+   "popularity": 28.4531,
+   "poster_path": "/g6tIKGc3f1H5QMz1dcgCwADKpZ7.jpg",
+   "first_air_date": "2019-11-03",
+   "softcore": false,
+   "vote_average": 7.803,
+   "vote_count": 2003,
+   "media_type": "tv",
+   "origin_country": [
+    "GB"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/wFEAy4xRes1eeclsu7Z73Vzz7ET.jpg",
+   "genre_ids": [
+    10765,
+    18
+   ],
+   "id": 196322,
+   "name": "Karanlık Madde",
+   "original_language": "en",
+   "original_name": "Dark Matter",
+   "overview": "Jason Dessen hayatının alternatif bir versiyonuna kaçırılır. Gerçek ailesine geri dönmek için onları akla gelebilecek en korkunç düşmandan, kendisinden kurtarmak için yürek parçalayıcı bir yolculuğa çıkar.",
+   "popularity": 31.0937,
+   "poster_path": "/lUXX0AeneW2v0FK9YuXlrTwkI3H.jpg",
+   "first_air_date": "2024-05-07",
+   "softcore": false,
+   "vote_average": 7.796,
+   "vote_count": 910,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+   "genre_ids": [
+    28,
+    53,
+    80
+   ],
+   "id": 155,
+   "title": "Kara Şövalye",
+   "original_language": "en",
+   "original_title": "The Dark Knight",
+   "overview": "Batman, Teğmen Jim Gordon ve Bölge Savcısı Harvey Dent’in yardımlarıyla, şehir sokaklarını sarmış olan suç örgütlerinden geriye kalanları temizlemeye girişir. Bu ortaklığın etkili olduğu açıktır, ama ekip kısa süre sonra kendilerini, Joker olarak bilinen ve Gotham şehri sakinlerini daha önce de dehşete boğmuş olan suç dehasının yarattığı karmaşanın ortasında bulurlar.",
+   "popularity": 59.6574,
+   "poster_path": "/7IPCEr7ifdH5CtU97QG7XgAAtOp.jpg",
+   "release_date": "2008-07-16",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.542,
+   "vote_count": 37661,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/4wwWDjLfJVMt2hh8DIa2rzEx5VS.jpg",
+   "genre_ids": [
+    10765,
+    18
+   ],
+   "id": 62425,
+   "name": "Dark Matter",
+   "original_language": "en",
+   "original_name": "Dark Matter",
+   "overview": "Dark Horse Comics’in aynı adlı çizgi romanından uyarlanan Dark Matter, enkaz halindeki uzay gemisinde hafızasını kaybetmiş halde uyanan ve neden orada olduğuna dair hiçbir fikri olmadan bu sırrı çözmeye çalışan altı kişilik bir mürettebatın hikayesini anlatır.",
+   "popularity": 30.6502,
+   "poster_path": "/oWYOFBvIMkW64n51uD4mdje6k2u.jpg",
+   "first_air_date": "2015-06-12",
+   "softcore": false,
+   "vote_average": 6.818,
+   "vote_count": 913,
+   "media_type": "tv",
+   "origin_country": [
+    "CA"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/m7PpoL6vP4oZnK52O7uFolJPyal.jpg",
+   "genre_ids": [
+    10759,
+    18
+   ],
+   "id": 2407,
+   "name": "Dark Angel",
+   "original_language": "en",
+   "original_name": "Dark Angel",
+   "overview": "Politik, ekonomik ve moral açısından yıkılmış bir gelecekte, genetik mühendislik ürünü, Max adındaki süper insan prototip askeri bir tesisten kaçar ve onu geri getirmeyi isteyen devlet ajanlarından kurtulmak için Seattle’da gizli bir yaşam sürmeye başlar. Firardan sonra Amerika’nın dört bir yanına dağılmış kendi gibileri ararken, yıkım sonrası Amerika’daki bunalım ve yozlaşma ile mücadele eden idealist siber gazeteci Logan’la yolları kesişir. Logan, Max’in vicdanını uyandırır ve ikisi yeni yüzyılın acımasız güç tellallerini alt etmeye koyulurlar. Max’le Logan’ın destanı onları Max’in geçmişindeki esrara yaklaştırır ve ilişkilerini karmaşık bir hale getirir.",
+   "popularity": 38.2324,
+   "poster_path": "/j67SlN7bsDokENZLjrrbP5AKZFg.jpg",
+   "first_air_date": "2000-10-03",
+   "softcore": false,
+   "vote_average": 7.493,
+   "vote_count": 544,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  }
+ ],
+ "total_pages": 284,
+ "total_results": 5662
+}
