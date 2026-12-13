@@ -39,6 +39,11 @@ public sealed class KutuphaneKaydi
 
     public string Anahtar => $"{Tip.TmdbAdi()}_{TmdbId}";
 
+    /// <summary>Liste ekranlarında poster kartı için hafif yapım nesnesi.</summary>
+    public Yapim YapimOlustur() => Tip == MedyaTipi.Film
+        ? new Film { TmdbId = TmdbId, Baslik = Baslik, PosterYolu = PosterYolu, TurIdleri = TurIdleri, SureDakika = SureDakika }
+        : new Dizi { TmdbId = TmdbId, Baslik = Baslik, PosterYolu = PosterYolu, TurIdleri = TurIdleri, BolumSuresi = SureDakika };
+
     public static KutuphaneKaydi Olustur(Yapim y, long simdiMs) => new()
     {
         TmdbId = y.TmdbId,

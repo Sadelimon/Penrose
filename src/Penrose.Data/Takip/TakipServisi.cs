@@ -37,4 +37,13 @@ public sealed class TakipServisi(ITmdbService tmdb, IUserDataService veri)
         });
         return (await Task.WhenAll(gorevler)).OfType<DiziTakip>().ToList();
     }
+
+    /// <summary>Sıradaki bölümü izlendi olarak kaydeder; ilerlemesi güncellenmiş takibi döner (sıradaki yoksa aynısını).</summary>
+    public async Task<DiziTakip> SiradakiniIzleAsync(DiziTakip d, DateOnly bugun, CancellationToken ct = default)
+    {
+        if (d.Ilerleme.Siradaki is not { } siradaki) return d;
+        await veri.BolumleriIsaretleAsync(d.Dizi.TmdbId, [siradaki.Anahtar], true, ct);
+        var izlenen = new HashSet<BolumAnahtari>(d.Izlenenler) { siradaki.Anahtar };
+        return d with { Izlenenler = izlenen, Ilerleme = IlerlemeHesaplayici.Hesapla(d.Dizi.Sezonlar, izlenen, bugun) };
+    }
 }
