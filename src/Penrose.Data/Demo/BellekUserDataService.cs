@@ -16,12 +16,13 @@ public sealed class BellekUserDataService : IUserDataService
     {
         var s = new BellekUserDataService();
         const long Gun = 86_400_000;
-        void Ekle(int id, MedyaTipi tip, string baslik, IzlemeDurumu durum, int gunOnce, int? puan = null, bool favori = false)
+        void Ekle(int id, MedyaTipi tip, string baslik, IzlemeDurumu durum, int gunOnce, int? puan = null, bool favori = false, int[]? turler = null, int? sure = null)
         {
             var k = new KutuphaneKaydi
             {
                 TmdbId = id, Tip = tip, Baslik = baslik, Durum = durum, Puan = puan, Favori = favori,
                 Eklenme = simdiMs - (gunOnce + 30) * Gun, Guncellenme = simdiMs - gunOnce * Gun,
+                TurIdleri = [.. turler ?? []], SureDakika = sure,
             };
             s._kutuphane[k.Anahtar] = k;
         }
@@ -31,20 +32,20 @@ public sealed class BellekUserDataService : IUserDataService
             for (var b = 1; b <= sonBolum; b++) d[new BolumAnahtari(sezon, b)] = simdiMs - gunOnce * Gun;
         }
 
-        Ekle(94997, MedyaTipi.Dizi, "House of the Dragon", IzlemeDurumu.Izleniyor, 1, 8);
+        Ekle(94997, MedyaTipi.Dizi, "House of the Dragon", IzlemeDurumu.Izleniyor, 1, 8, turler: [10765, 18, 10759], sure: 60);
         Izle(94997, 1, 10, 40); Izle(94997, 2, 3, 1);
-        Ekle(70523, MedyaTipi.Dizi, "Dark", IzlemeDurumu.Izleniyor, 3, 10, favori: true);
+        Ekle(70523, MedyaTipi.Dizi, "Dark", IzlemeDurumu.Izleniyor, 3, 10, favori: true, turler: [80, 18, 10765, 9648], sure: 55);
         Izle(70523, 1, 10, 20); Izle(70523, 2, 4, 3);
-        Ekle(100088, MedyaTipi.Dizi, "The Last of Us", IzlemeDurumu.Izleniyor, 6, 9);
+        Ekle(100088, MedyaTipi.Dizi, "The Last of Us", IzlemeDurumu.Izleniyor, 6, 9, turler: [18], sure: 55);
         Izle(100088, 1, 9, 50); Izle(100088, 2, 2, 6);
-        Ekle(1399, MedyaTipi.Dizi, "Game of Thrones", IzlemeDurumu.Bitti, 90, 9);
+        Ekle(1399, MedyaTipi.Dizi, "Game of Thrones", IzlemeDurumu.Bitti, 90, 9, turler: [10765, 18, 10759], sure: 57);
         for (var se = 1; se <= 8; se++) Izle(1399, se, se < 7 ? 10 : se == 7 ? 7 : 6, 90 + (8 - se) * 20);
-        Ekle(66732, MedyaTipi.Dizi, "Stranger Things", IzlemeDurumu.Izlenecek, 10);
-        Ekle(4614, MedyaTipi.Dizi, "NCIS", IzlemeDurumu.Izleniyor, 8, 7);          // yayında: yeni bölüm bildirimi
-        Ekle(79744, MedyaTipi.Dizi, "The Rookie", IzlemeDurumu.Izleniyor, 12, 8);  // yeni sezon takvimde
-        Ekle(27205, MedyaTipi.Film, "Başlangıç", IzlemeDurumu.Izlendi, 15, 10, favori: true);
-        Ekle(157336, MedyaTipi.Film, "Yıldızlararası", IzlemeDurumu.Izlendi, 45, 9);
-        Ekle(693134, MedyaTipi.Film, "Dune: Çöl Gezegeni Bölüm İki", IzlemeDurumu.Izlenecek, 5);
+        Ekle(66732, MedyaTipi.Dizi, "Stranger Things", IzlemeDurumu.Izlenecek, 10, turler: [10765, 9648, 18]);
+        Ekle(4614, MedyaTipi.Dizi, "NCIS", IzlemeDurumu.Izleniyor, 8, 7, turler: [80, 18, 10759], sure: 43);          // yayında: yeni bölüm bildirimi
+        Ekle(79744, MedyaTipi.Dizi, "The Rookie", IzlemeDurumu.Izleniyor, 12, 8, turler: [80, 18, 35], sure: 43);  // yeni sezon takvimde
+        Ekle(27205, MedyaTipi.Film, "Başlangıç", IzlemeDurumu.Izlendi, 15, 10, favori: true, turler: [28, 878, 12], sure: 148);
+        Ekle(157336, MedyaTipi.Film, "Yıldızlararası", IzlemeDurumu.Izlendi, 45, 9, turler: [12, 18, 878], sure: 169);
+        Ekle(693134, MedyaTipi.Film, "Dune: Çöl Gezegeni Bölüm İki", IzlemeDurumu.Izlenecek, 5, turler: [878, 12], sure: 167);
         return s;
     }
 
@@ -60,7 +61,12 @@ public sealed class BellekUserDataService : IUserDataService
             try
             {
                 var dizi = await tmdb.DiziTumSezonlarAsync(id);
-                await veri.BolumleriIsaretleAsync(id, Core.Takip.IlerlemeHesaplayici.BurayaKadar(dizi.Sezonlar, hedef, bugun), true);
+                var liste = Core.Takip.IlerlemeHesaplayici.BurayaKadar(dizi.Sezonlar, hedef, bugun);
+                var d = veri._bolumler.GetOrAdd(id, _ => new());
+                var simdi = new DateTimeOffset(bugun.ToDateTime(TimeOnly.FromTimeSpan(TimeSpan.FromHours(12)))).ToUnixTimeMilliseconds();
+                // Son bir yıla yay: profil grafiği gerçekçi görünsün (eski bölümler daha önce izlenmiş).
+                for (var i = 0; i < liste.Count; i++)
+                    d[liste[i]] = simdi - (long)((liste.Count - 1 - i) * (365.0 / Math.Max(1, liste.Count)) * 86_400_000);
             }
             catch (PenroseException) { /* çevrimdışı demo: dizi ilerlemesiz kalır */ }
         }
