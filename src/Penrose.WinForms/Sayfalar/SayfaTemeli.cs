@@ -51,8 +51,6 @@ public abstract class YerTutucuSayfa : SayfaTemeli
 
 public sealed class TakipSayfasi : YerTutucuSayfa { public override string Baslik => "Takip Ettiklerim"; }
 public sealed class SeninIcinSayfasi : YerTutucuSayfa { public override string Baslik => "Senin İçin"; }
-public sealed class KesfetSayfasi : YerTutucuSayfa { public override string Baslik => "Keşfet"; }
 public sealed class ListelerSayfasi : YerTutucuSayfa { public override string Baslik => "Listelerim"; }
 public sealed class TakvimSayfasi : YerTutucuSayfa { public override string Baslik => "Takvim"; }
 public sealed class ProfilSayfasi : YerTutucuSayfa { public override string Baslik => "Profil"; }
-public sealed class DetaySayfasi : YerTutucuSayfa { public override string Baslik => "Detay"; }
