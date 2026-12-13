@@ -1,4 +1,12 @@
 using DevExpress.XtraEditors;
+using DevExpress.XtraSplashScreen;
+using Microsoft.Extensions.DependencyInjection;
+using Penrose.Core.Servisler;
+using Penrose.Data;
+using Penrose.Data.Ayarlar;
+using Penrose.WinForms.Altyapi;
+using Penrose.WinForms.Formlar;
+using Penrose.WinForms.Tema;
 
 namespace Penrose.WinForms;
 
@@ -8,6 +16,44 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new XtraForm { Text = "Penrose" });
+        PenroseTheme.Uygula();
+
+        PenroseAyarlari ayar;
+        try
+        {
+            ayar = PenroseAyarlari.Yukle(AppContext.BaseDirectory);
+        }
+        catch (PenroseException ex)
+        {
+            XtraMessageBox.Show(ex.Message, "Penrose — Ayar hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+
+        using var servisler = new ServiceCollection()
+            .AddPenroseData(ayar)
+            .AddSingleton<UygulamaDurumu>()
+            .BuildServiceProvider();
+        var auth = servisler.GetRequiredService<IAuthService>();
+
+        SplashScreenManager.ShowForm(typeof(AcilisEkrani));
+        var oturumAcik = Task.Run(() => auth.KayitliOturumuAcAsync()).GetAwaiter().GetResult();
+        SplashScreenManager.CloseForm(false);
+
+        while (true)
+        {
+            if (!oturumAcik)
+            {
+                using var giris = new GirisForm(auth);
+                if (giris.ShowDialog() != DialogResult.OK) return;
+            }
+
+            using var ana = ActivatorUtilities.CreateInstance<AnaForm>(servisler);
+            Application.Run(ana);
+            if (!ana.CikisYapildi) return;
+
+            auth.CikisYap();
+            servisler.GetRequiredService<UygulamaDurumu>().Temizle();
+            oturumAcik = false;
+        }
     }
 }
