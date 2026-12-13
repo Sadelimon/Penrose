@@ -22,6 +22,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Penrose.WinForms</RootNamespace>
     <AssemblyName>Penrose</AssemblyName>
+    <!-- Formlar kodla kuruluyor, tasarımcı serileştirmesi kullanılmıyor. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

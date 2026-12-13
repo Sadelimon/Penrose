@@ -10,7 +10,7 @@ namespace Penrose.Data;
 public static class ServisKaydi
 {
     /// <summary>Veri katmanı servislerini (TMDB, Firebase, oturum) tekil olarak kaydeder.</summary>
-    public static IServiceCollection AddPenroseData(this IServiceCollection s, PenroseAyarlari ayar)
+    public static IServiceCollection AddPenroseData(this IServiceCollection s, PenroseAyarlari ayar, bool demo = false)
     {
         var genel = HttpClientFabrikasi.GenelIstemci();
         var tmdbIstemcisi = HttpClientFabrikasi.TmdbIstemcisi(new DohResolver(genel));
@@ -18,8 +18,16 @@ public static class ServisKaydi
         s.AddSingleton(ayar);
         s.AddSingleton<ISessionStore>(_ => new DpapiSessionStore());
         s.AddSingleton<ITmdbService>(_ => new TmdbService(tmdbIstemcisi, ayar));
-        s.AddSingleton<IAuthService>(sp => new FirebaseAuthService(genel, ayar, sp.GetRequiredService<ISessionStore>()));
-        s.AddSingleton<IUserDataService>(sp => new FirebaseUserDataService(genel, ayar, sp.GetRequiredService<IAuthService>()));
+        if (demo)
+        {
+            s.AddSingleton<IAuthService, Demo.DemoAuthService>();
+            s.AddSingleton<IUserDataService, Demo.BellekUserDataService>();
+        }
+        else
+        {
+            s.AddSingleton<IAuthService>(sp => new FirebaseAuthService(genel, ayar, sp.GetRequiredService<ISessionStore>()));
+            s.AddSingleton<IUserDataService>(sp => new FirebaseUserDataService(genel, ayar, sp.GetRequiredService<IAuthService>()));
+        }
         // Görseller de TMDB'den geldiği için aynı DoH istemcisi kullanılır.
         s.AddKeyedSingleton("tmdb", tmdbIstemcisi);
         return s;

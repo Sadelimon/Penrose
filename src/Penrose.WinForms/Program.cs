@@ -13,7 +13,7 @@ namespace Penrose.WinForms;
 internal static class Program
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
         PenroseTheme.Uygula();
@@ -30,8 +30,10 @@ internal static class Program
         }
 
         using var servisler = new ServiceCollection()
-            .AddPenroseData(ayar)
+            .AddPenroseData(ayar, demo: args.Contains("--demo"))
             .AddSingleton<UygulamaDurumu>()
+            .AddSingleton<Navigasyon>()
+            .AddSingleton(sp => new GorselYukleyici(sp.GetRequiredKeyedService<HttpClient>("tmdb")))
             .BuildServiceProvider();
         var auth = servisler.GetRequiredService<IAuthService>();
 

@@ -1,4 +1,3 @@
-using System.IO;
 using System.Text;
 using DevExpress.Utils.Svg;
 
@@ -14,7 +13,7 @@ public static class Ikonlar
             $"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {boyut} {boyut}" width="{boyut}" height="{boyut}">{govde}</svg>""")));
 
     private static string Cizgi(string d, string renk = Ik, double kalinlik = 1.8) =>
-        $"""<path d="{d}" fill="none" stroke="{renk}" stroke-width="{kalinlik}" stroke-linecap="round" stroke-linejoin="round"/>""";
+        $"""<path d="{d}" fill="none" stroke="{renk}" stroke-width="{kalinlik.ToString(System.Globalization.CultureInfo.InvariantCulture)}" stroke-linecap="round" stroke-linejoin="round"/>""";
 
     /// <summary>Geçici logo: Penrose üçgeni çizgileri (oynat yönünde).</summary>
     public const string LogoSvg = """
