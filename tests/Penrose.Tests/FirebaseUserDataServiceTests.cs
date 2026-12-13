@@ -160,4 +160,11 @@ public class FirebaseUserDataServiceTests
         var ex = await Assert.ThrowsAsync<PenroseException>(() => s.KutuphaneAsync());
         Assert.Equal(FirebaseHataCevirici.AgHatasi, ex.Message);
     }
+
+    [Fact]
+    public async Task Bozuk_json_yaniti_PenroseException_olur()
+    {
+        var (s, _) = Servis(_ => SahteHttp.Json("<html>giriş sayfası</html>"));
+        await Assert.ThrowsAsync<Penrose.Core.Servisler.PenroseException>(() => s.KutuphaneAsync());
+    }
 }

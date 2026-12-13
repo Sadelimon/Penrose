@@ -16,6 +16,7 @@ internal static class Program
     private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
+        HataYakalayicilariniKur();
         PenroseTheme.Uygula();
 
         PenroseAyarlari ayar;
@@ -31,9 +32,9 @@ internal static class Program
 
         using var servisler = new ServiceCollection()
             .AddPenroseData(ayar, demo: args.Contains("--demo"))
-            .AddSingleton<UygulamaDurumu>()
-            .AddSingleton<Navigasyon>()
-            .AddSingleton<TakipIslemleri>()
+            .AddScoped<UygulamaDurumu>()   // oturum başına: çıkış yapınca sayfalar ve durum sıfırlanır
+            .AddScoped<Navigasyon>()
+            .AddScoped<TakipIslemleri>()
             .AddSingleton(sp => new GorselYukleyici(sp.GetRequiredKeyedService<HttpClient>("tmdb")))
             .BuildServiceProvider();
         var auth = servisler.GetRequiredService<IAuthService>();
@@ -54,13 +55,42 @@ internal static class Program
                 if (giris.ShowDialog() != DialogResult.OK) return;
             }
 
-            using var ana = ActivatorUtilities.CreateInstance<AnaForm>(servisler);
+            using var oturum = servisler.CreateScope();
+            using var ana = ActivatorUtilities.CreateInstance<AnaForm>(oturum.ServiceProvider);
             Application.Run(ana);
             if (!ana.CikisYapildi) return;
 
             auth.CikisYap();
-            servisler.GetRequiredService<UygulamaDurumu>().Temizle();
             oturumAcik = false;
         }
+    }
+
+    /// <summary>Beklenmeyen hatalar uygulamayı yığın izli pencereyle düşürmesin: Türkçe mesaj göster, günlüğe yaz.</summary>
+    private static void HataYakalayicilariniKur()
+    {
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, e) => HatayiGoster(e.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) Gunluk(ex); };
+        TaskScheduler.UnobservedTaskException += (_, e) => { Gunluk(e.Exception); e.SetObserved(); };
+    }
+
+    private static void HatayiGoster(Exception ex)
+    {
+        Gunluk(ex);
+        var mesaj = ex is PenroseException p ? p.KullaniciMesaji
+            : "Beklenmeyen bir hata oluştu. İşlem tamamlanamadı; uygulamayı kullanmaya devam edebilirsiniz.";
+        try { XtraMessageBox.Show(mesaj, "Penrose", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        catch (Exception) { /* mesaj kutusu bile açılamıyorsa yalnız günlük */ }
+    }
+
+    private static void Gunluk(Exception ex)
+    {
+        try
+        {
+            var klasor = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Penrose");
+            Directory.CreateDirectory(klasor);
+            File.AppendAllText(Path.Combine(klasor, "hata.log"), $"[{DateTime.Now:O}] {ex}\n\n");
+        }
+        catch (Exception) { /* günlük yazılamazsa sessizce geç */ }
     }
 }

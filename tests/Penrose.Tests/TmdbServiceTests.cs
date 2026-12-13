@@ -144,6 +144,13 @@ public class TmdbServiceTests
         Assert.Null(s.GorselUrl(null, "w342"));
         Assert.Null(s.GorselUrl("", "w342"));
     }
+    [Fact]
+    public async Task Bozuk_json_yaniti_PenroseException_olur()
+    {
+        var (s, _) = Servis(_ => SahteHttp.Json("<html>giriş sayfası</html>"));
+        await Assert.ThrowsAsync<Penrose.Core.Servisler.PenroseException>(() => s.TrendlerAsync(null));
+    }
+
 }
 
 public class TmdbDiziKadrosuTests

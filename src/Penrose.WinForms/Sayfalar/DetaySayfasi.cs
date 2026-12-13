@@ -112,7 +112,8 @@ public sealed class DetaySayfasi : SayfaTemeli
         };
     }
 
-    public override string Baslik => _yapim?.Baslik ?? "Detay";
+    public override string Baslik => (_yuklenen ?? _yapim)?.Baslik ?? "Detay";
+    private Yapim? _yuklenen;   // yüklemesi süren yapım (yalnız başlık için)
 
     private static DateOnly Bugun => DateOnly.FromDateTime(DateTime.Now);
 
@@ -158,7 +159,10 @@ public sealed class DetaySayfasi : SayfaTemeli
     {
         if (parametre is not Yapim y) return;
         var surum = ++_surum;
-        _yapim = y;
+        _yuklenen = y;
+        // Yükleme bitene (ya da başarısız olana) kadar eylemler eski yapıma yazmasın.
+        _yapim = null;
+        _dizi = null;
         Genislikleri();
         Yukleniyor(true);
         try
@@ -171,6 +175,7 @@ public sealed class DetaySayfasi : SayfaTemeli
 
             var detay = detayGorev.Result;
             _yapim = detay.Yapim;
+            _yuklenen = null;
             _dizi = diziGorev.Result;
             _izlenenler = izlenenGorev.Result;
 
@@ -263,9 +268,12 @@ public sealed class DetaySayfasi : SayfaTemeli
 
     private async Task IsaretleAsync(IReadOnlyList<BolumAnahtari> liste, bool izlendi)
     {
-        if (_dizi is null || _yapim is null || liste.Count == 0) return;
-        var tamam = await GuvenliAsync(() => _veri.BolumleriIsaretleAsync(_dizi.TmdbId, liste, izlendi));
+        if (_dizi is not { } dizi || _yapim is not { } yapim || liste.Count == 0) return;
+        var surum = _surum;
+        var tamam = await GuvenliAsync(() => _veri.BolumleriIsaretleAsync(dizi.TmdbId, liste, izlendi));
         if (!tamam) return;
+        if (surum != _surum || !ReferenceEquals(dizi, _dizi))
+            return;   // bu arada başka bir yapıma geçildi: kayıt sunucuda, ekrandaki (yeni) diziye dokunma
 
         foreach (var a in liste) { if (izlendi) _izlenenler.Add(a); else _izlenenler.Remove(a); }
         _izgara.Doldur(_dizi.Sezonlar, _izlenenler, Bugun);

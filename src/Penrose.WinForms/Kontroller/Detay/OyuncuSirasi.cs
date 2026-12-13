@@ -24,8 +24,7 @@ public sealed class OyuncuSirasi : XtraScrollableControl
     public void Doldur(IEnumerable<Oyuncu> oyuncular)
     {
         _akis.SuspendLayout();
-        foreach (Control c in _akis.Controls) c.Dispose();
-        _akis.Controls.Clear();
+        _akis.Controls.TemizleVeAt();
         foreach (var o in oyuncular.Take(15)) _akis.Controls.Add(new Kart(o, _tmdb, _gorseller));
         _akis.ResumeLayout();
     }

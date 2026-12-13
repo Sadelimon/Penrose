@@ -103,7 +103,14 @@ public sealed class FirebaseUserDataService(HttpClient http, PenroseAyarlari aya
                     throw new PenroseException($"Veritabanı isteği başarısız oldu ({(int)yanit.StatusCode}).");
 
                 var metin = await yanit.Content.ReadAsStringAsync(ct);
-                return string.IsNullOrWhiteSpace(metin) ? null : JsonNode.Parse(metin);
+                try
+                {
+                    return string.IsNullOrWhiteSpace(metin) ? null : JsonNode.Parse(metin);
+                }
+                catch (JsonException ex)
+                {
+                    throw new PenroseException("Veritabanından beklenmeyen bir yanıt geldi. Bağlantınızı kontrol edin.", ex);
+                }
             }
         }
     }

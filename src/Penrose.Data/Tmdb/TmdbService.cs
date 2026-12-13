@@ -118,8 +118,16 @@ public sealed class TmdbService(HttpClient http, PenroseAyarlari ayar) : ITmdbSe
             if (!yanit.IsSuccessStatusCode)
                 throw new PenroseException($"TMDB isteği başarısız oldu ({(int)yanit.StatusCode}).");
 
-            var deger = await JsonSerializer.DeserializeAsync<T>(await yanit.Content.ReadAsStreamAsync(ct), Json, ct)
-                ?? throw new PenroseException("TMDB'den boş yanıt geldi.");
+            T deger;
+            try
+            {
+                deger = await JsonSerializer.DeserializeAsync<T>(await yanit.Content.ReadAsStreamAsync(ct), Json, ct)
+                    ?? throw new PenroseException("TMDB'den boş yanıt geldi.");
+            }
+            catch (JsonException ex)
+            {
+                throw new PenroseException("TMDB'den beklenmeyen bir yanıt geldi. Bağlantınızı kontrol edin.", ex);
+            }
             _onbellek[url] = (DateTime.UtcNow + OnbellekSuresi, deger);
             return deger;
         }

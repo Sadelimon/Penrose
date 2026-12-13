@@ -30,7 +30,15 @@ public sealed class PosterKart : Control
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor, true);
         BackColor = Color.Transparent;
         _ = YukleAsync(tmdb.GorselUrl(yapim.PosterYolu, "w342"));
-        new ToolTip().SetToolTip(this, $"{yapim.Baslik}\n{Alt}");
+        _ipucu.SetToolTip(this, $"{yapim.Baslik}\n{Alt}");
+    }
+
+    private readonly ToolTip _ipucu = new();
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) _ipucu.Dispose();
+        base.Dispose(disposing);
     }
 
     private async Task YukleAsync(string? url)

@@ -70,8 +70,7 @@ public sealed class TakipSayfasi : SayfaTemeli
         {
             var (sayfa, akis, bos) = _alanlar[durum];
             akis.SuspendLayout();
-            foreach (Control c in akis.Controls) c.Dispose();
-            akis.Controls.Clear();
+            akis.Controls.TemizleVeAt();
             var liste = _diziler.Values.Where(d => d.Kayit.Durum == durum)
                 .OrderByDescending(d => yeniler.ContainsKey(d.Dizi.TmdbId))
                 .ThenByDescending(d => d.Kayit.Guncellenme)

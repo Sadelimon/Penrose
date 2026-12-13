@@ -39,8 +39,7 @@ public sealed class PosterIzgarasi : XtraScrollableControl
         _akis.SuspendLayout();
         if (!ekle)
         {
-            foreach (Control c in _akis.Controls) c.Dispose();
-            _akis.Controls.Clear();
+            _akis.Controls.TemizleVeAt();
             VerticalScroll.Value = 0;
         }
         var mevcut = _akis.Controls.OfType<PosterKart>().Select(k => k.Yapim.Anahtar).ToHashSet();

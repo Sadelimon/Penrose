@@ -49,4 +49,16 @@ public class YeniBolumServisiTests
         Assert.Equal(["Listede", "İzlenen", "Vizyon"], liste.Select(e => e.Baslik));
         Assert.Equal("Vizyon", liste[^1].Altyazi);
     }
+
+    [Fact]
+    public async Task Dizi_alinamazsa_kontrol_zamani_ilerlemez()
+    {
+        var (s, tmdb, veri) = Kur();
+        tmdb.Diziler.Remove(1);   // TMDB zaman aşımı gibi: dizi getirilemiyor
+        await veri.SonYeniBolumKontroluYazAsync(123);
+
+        await s.KontrolEtAsync(Kutuphane);
+
+        Assert.Equal(123, await veri.SonYeniBolumKontroluAsync());
+    }
 }

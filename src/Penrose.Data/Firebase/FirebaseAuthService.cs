@@ -51,6 +51,11 @@ public sealed class FirebaseAuthService(
             store.Kaydet(Oturum.RefreshToken);
             return true;
         }
+        catch (PenroseException ex) when (ex.InnerException is HttpRequestException or TaskCanceledException)
+        {
+            Oturum = null;   // ağ yok: kayıtlı oturum korunur, ağ gelince yeniden denenir
+            return false;
+        }
         catch (PenroseException)
         {
             store.Sil();
@@ -118,7 +123,14 @@ public sealed class FirebaseAuthService(
                 var kod = HataKodu(metin) ?? $"HTTP_{(int)yanit.StatusCode}";
                 throw new PenroseException(FirebaseHataCevirici.Cevir(kod));
             }
-            return JsonSerializer.Deserialize<T>(metin) ?? throw new PenroseException("Sunucudan boş yanıt geldi.");
+            try
+            {
+                return JsonSerializer.Deserialize<T>(metin) ?? throw new PenroseException("Sunucudan boş yanıt geldi.");
+            }
+            catch (JsonException ex)
+            {
+                throw new PenroseException("Sunucudan beklenmeyen bir yanıt geldi. Bağlantınızı kontrol edin.", ex);
+            }
         }
     }
 

@@ -126,8 +126,7 @@ public sealed class AnaSayfa : SayfaTemeli
     private void DevamDoldur()
     {
         _devamAkis.SuspendLayout();
-        foreach (Control c in _devamAkis.Controls) c.Dispose();
-        _devamAkis.Controls.Clear();
+        _devamAkis.Controls.TemizleVeAt();
 
         var yeniDiziler = _durum.YeniBolumler.Select(y => y.Dizi.TmdbId).ToHashSet();
         var izlenenler = _diziler.Values
@@ -165,8 +164,7 @@ public sealed class AnaSayfa : SayfaTemeli
     private void HaftaDoldur()
     {
         _haftaAkis.SuspendLayout();
-        foreach (Control c in _haftaAkis.Controls) c.Dispose();
-        _haftaAkis.Controls.Clear();
+        _haftaAkis.Controls.TemizleVeAt();
         var etkinlikler = YeniBolumTespiti.Yaklasanlar(_diziler.Values.Select(d => d.Dizi).ToList(), [], Bugun, gun: 7);
         foreach (var e in etkinlikler.Take(12))
         {

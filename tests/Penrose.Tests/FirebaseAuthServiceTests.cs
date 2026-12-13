@@ -164,3 +164,26 @@ public class DpapiSessionStoreTests
         Assert.Null(store.Oku());
     }
 }
+
+public class KayitliOturumAgHatasiTests
+{
+    [Fact]
+    public async Task KayitliOturum_ag_hatasinda_store_korunur()
+    {
+        var store = new BellekStore();
+        store.Kaydet("r1");
+        var http = new SahteHttp(_ => throw new HttpRequestException("ağ yok"));
+        var s = new FirebaseAuthService(new HttpClient(http), new PenroseAyarlari("t", "fb-key", "https://db/"), store);
+
+        Assert.False(await s.KayitliOturumuAcAsync());
+        Assert.Equal("r1", store.Oku());
+    }
+
+    [Fact]
+    public async Task Bozuk_json_yaniti_PenroseException_olur()
+    {
+        var http = new SahteHttp(_ => SahteHttp.Json("<html>giriş sayfası</html>"));
+        var s = new FirebaseAuthService(new HttpClient(http), new PenroseAyarlari("t", "fb-key", "https://db/"), new BellekStore());
+        await Assert.ThrowsAsync<Penrose.Core.Servisler.PenroseException>(() => s.GirisAsync("a@b.com", "123456", false));
+    }
+}

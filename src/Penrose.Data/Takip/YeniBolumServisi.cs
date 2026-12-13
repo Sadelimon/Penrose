@@ -17,9 +17,12 @@ public sealed class YeniBolumServisi(ITmdbService tmdb, IUserDataService veri, T
     {
         var simdi = _zaman.GetUtcNow();
         var sonKontrol = await veri.SonYeniBolumKontroluAsync(ct);
-        var takip = await _takip.DizileriGetirAsync(kutuphane.Where(k => k.Durum == IzlemeDurumu.Izleniyor), Bugun, ct);
+        var izlenen = kutuphane.Where(k => k.Durum == IzlemeDurumu.Izleniyor && k.Tip == MedyaTipi.Dizi).ToList();
+        var takip = await _takip.DizileriGetirAsync(izlenen, Bugun, ct);
         var yeni = YeniBolumTespiti.Bul(takip.Select(t => (t.Dizi, t.Izlenenler)).ToList(), sonKontrol, simdi.UtcDateTime);
-        await veri.SonYeniBolumKontroluYazAsync(simdi.ToUnixTimeMilliseconds(), ct);
+        // Bir dizi bile alınamadıysa kontrol zamanı ilerletilmez; o dizinin yeni bölümleri sonraki açılışta bildirilir.
+        if (takip.Count == izlenen.Count)
+            await veri.SonYeniBolumKontroluYazAsync(simdi.ToUnixTimeMilliseconds(), ct);
         return yeni;
     }
 

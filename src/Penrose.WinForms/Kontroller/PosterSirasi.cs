@@ -41,8 +41,7 @@ public sealed class PosterSirasi : XtraUserControl
     public void Doldur(IEnumerable<(Yapim Yapim, string? Rozet, string? Alt)> ogeler)
     {
         _akis.SuspendLayout();
-        foreach (Control c in _akis.Controls) c.Dispose();
-        _akis.Controls.Clear();
+        _akis.Controls.TemizleVeAt();
         foreach (var (y, rozet, alt) in ogeler)
         {
             var kart = new PosterKart(y, _tmdb, _gorseller, rozet, alt);
