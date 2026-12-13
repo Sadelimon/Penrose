@@ -21,13 +21,14 @@ public static class ServisKaydi
         if (demo)
         {
             s.AddSingleton<IAuthService, Demo.DemoAuthService>();
-            s.AddSingleton<IUserDataService, Demo.BellekUserDataService>();
+            s.AddSingleton<IUserDataService>(_ => Demo.BellekUserDataService.DemoIle(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
         }
         else
         {
             s.AddSingleton<IAuthService>(sp => new FirebaseAuthService(genel, ayar, sp.GetRequiredService<ISessionStore>()));
             s.AddSingleton<IUserDataService>(sp => new FirebaseUserDataService(genel, ayar, sp.GetRequiredService<IAuthService>()));
         }
+        s.AddSingleton<Takip.TakipServisi>();
         // Görseller de TMDB'den geldiği için aynı DoH istemcisi kullanılır.
         s.AddKeyedSingleton("tmdb", tmdbIstemcisi);
         return s;

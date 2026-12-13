@@ -22,3 +22,16 @@ public class BellekUserDataServiceTests
         Assert.Empty(await s.KutuphaneAsync());
     }
 }
+
+public class DemoVerisiTests
+{
+    [Fact]
+    public async Task Demo_verisi_izlenen_dizi_ve_bolum_icerir()
+    {
+        var s = BellekUserDataService.DemoIle(simdiMs: 1_000);
+        var kutuphane = await s.KutuphaneAsync();
+        Assert.Contains(kutuphane, k => k.Tip == MedyaTipi.Dizi && k.Durum == IzlemeDurumu.Izleniyor);
+        Assert.Contains(kutuphane, k => k.Tip == MedyaTipi.Film);
+        Assert.NotEmpty(await s.TumBolumIzlemeleriAsync());
+    }
+}

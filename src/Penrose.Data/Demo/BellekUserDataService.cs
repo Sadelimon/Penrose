@@ -11,6 +11,41 @@ public sealed class BellekUserDataService : IUserDataService
     private readonly ConcurrentDictionary<int, ConcurrentDictionary<BolumAnahtari, long>> _bolumler = new();
     private long? _sonKontrol;
 
+    /// <summary>Sunum ve deneme için birkaç dizi/film ve izlenmiş bölümlerle dolu örnek.</summary>
+    public static BellekUserDataService DemoIle(long simdiMs)
+    {
+        var s = new BellekUserDataService();
+        const long Gun = 86_400_000;
+        void Ekle(int id, MedyaTipi tip, string baslik, IzlemeDurumu durum, int gunOnce, int? puan = null, bool favori = false)
+        {
+            var k = new KutuphaneKaydi
+            {
+                TmdbId = id, Tip = tip, Baslik = baslik, Durum = durum, Puan = puan, Favori = favori,
+                Eklenme = simdiMs - (gunOnce + 30) * Gun, Guncellenme = simdiMs - gunOnce * Gun,
+            };
+            s._kutuphane[k.Anahtar] = k;
+        }
+        void Izle(int diziId, int sezon, int sonBolum, int gunOnce)
+        {
+            var d = s._bolumler.GetOrAdd(diziId, _ => new());
+            for (var b = 1; b <= sonBolum; b++) d[new BolumAnahtari(sezon, b)] = simdiMs - gunOnce * Gun;
+        }
+
+        Ekle(94997, MedyaTipi.Dizi, "House of the Dragon", IzlemeDurumu.Izleniyor, 1, 8);
+        Izle(94997, 1, 10, 40); Izle(94997, 2, 3, 1);
+        Ekle(70523, MedyaTipi.Dizi, "Dark", IzlemeDurumu.Izleniyor, 3, 10, favori: true);
+        Izle(70523, 1, 10, 20); Izle(70523, 2, 4, 3);
+        Ekle(100088, MedyaTipi.Dizi, "The Last of Us", IzlemeDurumu.Izleniyor, 6, 9);
+        Izle(100088, 1, 9, 50); Izle(100088, 2, 2, 6);
+        Ekle(1399, MedyaTipi.Dizi, "Game of Thrones", IzlemeDurumu.Bitti, 90, 9);
+        for (var se = 1; se <= 8; se++) Izle(1399, se, se < 7 ? 10 : se == 7 ? 7 : 6, 90 + (8 - se) * 20);
+        Ekle(66732, MedyaTipi.Dizi, "Stranger Things", IzlemeDurumu.Izlenecek, 10);
+        Ekle(27205, MedyaTipi.Film, "Başlangıç", IzlemeDurumu.Izlendi, 15, 10, favori: true);
+        Ekle(157336, MedyaTipi.Film, "Yıldızlararası", IzlemeDurumu.Izlendi, 45, 9);
+        Ekle(693134, MedyaTipi.Film, "Dune: Çöl Gezegeni Bölüm İki", IzlemeDurumu.Izlenecek, 5);
+        return s;
+    }
+
     public Task<IReadOnlyList<KutuphaneKaydi>> KutuphaneAsync(CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<KutuphaneKaydi>>(_kutuphane.Values.ToList());
 
