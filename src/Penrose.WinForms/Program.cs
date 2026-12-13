@@ -33,6 +33,7 @@ internal static class Program
             .AddPenroseData(ayar, demo: args.Contains("--demo"))
             .AddSingleton<UygulamaDurumu>()
             .AddSingleton<Navigasyon>()
+            .AddSingleton<TakipIslemleri>()
             .AddSingleton(sp => new GorselYukleyici(sp.GetRequiredKeyedService<HttpClient>("tmdb")))
             .BuildServiceProvider();
         var auth = servisler.GetRequiredService<IAuthService>();

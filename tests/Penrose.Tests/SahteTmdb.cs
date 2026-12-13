@@ -9,7 +9,7 @@ internal sealed class SahteTmdb : ITmdbService
     public Dictionary<int, Dizi> Diziler { get; } = [];
     public Dictionary<string, YapimDetay> Detaylar { get; } = [];
     public List<Yapim> Trendler { get; } = [];
-    public int DiziIstekSayisi;
+    public int DiziIstekSayisi, DetayIstekSayisi;
 
     public Task<Dizi> DiziTumSezonlarAsync(int diziId, CancellationToken ct = default)
     {
@@ -17,8 +17,12 @@ internal sealed class SahteTmdb : ITmdbService
         return Diziler.TryGetValue(diziId, out var d) ? Task.FromResult(d) : throw new PenroseException("yok");
     }
 
-    public Task<YapimDetay> DetayAsync(MedyaTipi tip, int id, CancellationToken ct = default) =>
-        Detaylar.TryGetValue($"{tip.TmdbAdi()}_{id}", out var d) ? Task.FromResult(d) : throw new PenroseException("yok");
+    public Task<YapimDetay> DetayAsync(MedyaTipi tip, int id, CancellationToken ct = default)
+    {
+        Interlocked.Increment(ref DetayIstekSayisi);
+        return
+            Detaylar.TryGetValue($"{tip.TmdbAdi()}_{id}", out var d) ? Task.FromResult(d) : throw new PenroseException("yok");
+    }
 
     public Task<IReadOnlyList<Yapim>> TrendlerAsync(MedyaTipi? tip, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<Yapim>>(Trendler.Where(y => tip is null || y.Tip == tip).ToList());

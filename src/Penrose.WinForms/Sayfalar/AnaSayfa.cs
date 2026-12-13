@@ -2,6 +2,7 @@ using DevExpress.XtraEditors;
 using Penrose.Core.Models;
 using Penrose.Core.Servisler;
 using Penrose.Core.Takip;
+using Penrose.Data.Oneriler;
 using Penrose.Data.Takip;
 using Penrose.WinForms.Altyapi;
 using Penrose.WinForms.Kontroller;
@@ -14,7 +15,8 @@ public sealed class AnaSayfa : SayfaTemeli
 {
     private const int EnFazlaDevam = 6;
     private readonly ITmdbService _tmdb;
-    private readonly IUserDataService _veri;
+    private readonly TakipIslemleri _islemler;
+    private readonly OneriServisi _oneriler;
     private readonly TakipServisi _takip;
     private readonly UygulamaDurumu _durum;
     private readonly Navigasyon _nav;
@@ -33,9 +35,9 @@ public sealed class AnaSayfa : SayfaTemeli
 
     private Dictionary<int, DiziTakip> _diziler = [];
 
-    public AnaSayfa(ITmdbService tmdb, IUserDataService veri, TakipServisi takip, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
+    public AnaSayfa(ITmdbService tmdb, TakipIslemleri islemler, OneriServisi oneriler, TakipServisi takip, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
     {
-        _tmdb = tmdb; _veri = veri; _takip = takip; _durum = durum; _nav = nav; _gorseller = gorseller;
+        _tmdb = tmdb; _islemler = islemler; _oneriler = oneriler; _takip = takip; _durum = durum; _nav = nav; _gorseller = gorseller;
         Padding = new Padding(28, 4, 12, 12);
 
         _vitrin = new VitrinKontrolu(tmdb, gorseller) { Margin = new Padding(0, 0, 0, 26) };
@@ -45,7 +47,7 @@ public sealed class AnaSayfa : SayfaTemeli
 
         _devamBaslik = Bolum("İzlemeye Devam Et");
         _devamBos.Height = 130;
-        _seninIcin = new PosterSirasi(tmdb, gorseller, "Senin İçin", "Şu sıralar popüler") { Margin = new Padding(0, 10, 0, 10) };
+        _seninIcin = new PosterSirasi(tmdb, gorseller, "Senin İçin", "Puanların ve izlediklerine göre") { Margin = new Padding(0, 10, 0, 10) };
         _seninIcin.Secildi += y => _ = _nav.DetayaGitAsync(y);
         _haftaBaslik = Bolum("Bu Hafta");
         _haftaBos = PenroseTheme.Etiket("Takip ettiğin dizilerde bu hafta yeni bölüm yok.", PenroseTheme.Govde(10.5f), PenroseTheme.Ikincil);
@@ -84,13 +86,14 @@ public sealed class AnaSayfa : SayfaTemeli
         try
         {
             var trendGorev = TrendlerAsync();
+            var oneriGorev = OnerilerAsync();
             var takipGorev = _takip.DizileriGetirAsync(
                 _durum.Kutuphane.Where(k => k.Durum is IzlemeDurumu.Izleniyor or IzlemeDurumu.Izlenecek), Bugun);
-            await Task.WhenAll(trendGorev, takipGorev);
+            await Task.WhenAll(trendGorev, takipGorev, oneriGorev);
 
             var trendler = trendGorev.Result;
             _vitrin.Doldur(trendler.Where(t => t.ArkaPlanYolu is not null).Take(5).ToList());
-            _seninIcin.Doldur(trendler.OfType<Dizi>().Concat<Yapim>(trendler.OfType<Film>()).Skip(5).Take(18));
+            _seninIcin.Doldur(oneriGorev.Result.Take(12).Select(o => (o.Yapim, (string?)null, (string?)o.Gerekce)));
 
             _diziler = takipGorev.Result.ToDictionary(d => d.Dizi.TmdbId);
             DevamDoldur();
@@ -112,6 +115,12 @@ public sealed class AnaSayfa : SayfaTemeli
             _devamBos.Goster(ex.Message, "Tekrar dene", () => _ = YukleAsync(null));
             return [];
         }
+    }
+
+    private async Task<IReadOnlyList<Penrose.Core.Oneriler.Oneri>> OnerilerAsync()
+    {
+        try { return await _oneriler.GetirAsync(_durum.Kutuphane); }
+        catch (PenroseException) { return []; }
     }
 
     private void DevamDoldur()
@@ -146,22 +155,11 @@ public sealed class AnaSayfa : SayfaTemeli
 
     private async Task IzledimAsync(DevamKarti kart)
     {
-        if (!_diziler.TryGetValue(kart.Dizi.TmdbId, out var d) || d.Ilerleme.Siradaki is not { } siradaki) return;
-        try
-        {
-            await _veri.BolumleriIsaretleAsync(d.Dizi.TmdbId, [siradaki.Anahtar], true);
-            var izlenen = new HashSet<BolumAnahtari>(d.Izlenenler) { siradaki.Anahtar };
-            var yeni = d with { Izlenenler = izlenen, Ilerleme = IlerlemeHesaplayici.Hesapla(d.Dizi.Sezonlar, izlenen, Bugun) };
-            _diziler[d.Dizi.TmdbId] = yeni;
-            kart.Guncelle(yeni.Ilerleme);
-            _durum.BolumlerDegisti(d.Dizi.TmdbId, izlenen);
-            kart.YeniVar = _durum.YeniBolumler.Any(y => y.Dizi.TmdbId == d.Dizi.TmdbId);
-            await _durum.KaydetAsync(d.Kayit);   // Guncellenme'yi tazeler (sıralama için)
-        }
-        catch (PenroseException ex)
-        {
-            XtraMessageBox.Show(FindForm(), ex.Message, "Penrose", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        }
+        if (!_diziler.TryGetValue(kart.Dizi.TmdbId, out var d)) return;
+        if (await _islemler.SiradakiniIzleAsync(d, FindForm()) is not { } yeni) return;
+        _diziler[d.Dizi.TmdbId] = yeni;
+        kart.YeniVar = _durum.YeniBolumler.Any(y => y.Dizi.TmdbId == d.Dizi.TmdbId);
+        kart.Guncelle(yeni.Ilerleme);
     }
 
     private void HaftaDoldur()
