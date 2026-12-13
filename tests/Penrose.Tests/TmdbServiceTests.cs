@@ -62,7 +62,7 @@ public class TmdbServiceTests
         Assert.Equal(3, d.Oyuncular.Count);
         Assert.Equal(3, d.Oneriler.Count);
         Assert.All(d.Oneriler, y => Assert.IsType<Dizi>(y));
-        Assert.Contains("append_to_response=credits%2Cwatch%2Fproviders%2Crecommendations%2Csimilar",
+        Assert.Contains("append_to_response=aggregate_credits%2Cwatch%2Fproviders%2Crecommendations%2Csimilar",
             http.Istekler[0].RequestUri!.Query.Replace(",", "%2C").Replace("/", "%2F"));
     }
 
@@ -143,5 +143,32 @@ public class TmdbServiceTests
         Assert.Equal("https://image.tmdb.org/t/p/w342/a.jpg", s.GorselUrl("/a.jpg", "w342"));
         Assert.Null(s.GorselUrl(null, "w342"));
         Assert.Null(s.GorselUrl("", "w342"));
+    }
+}
+
+public class TmdbDiziKadrosuTests
+{
+    [Fact]
+    public async Task Dizi_detayi_tum_sezonlarin_kadrosunu_kullanir()
+    {
+        var json = SahteHttp.Fixture("tmdb_tv_detay.json").TrimEnd().TrimEnd('}') +
+            """
+            , "aggregate_credits": { "cast": [
+              { "id": 1, "name": "Louis Hofmann", "profile_path": "/a.jpg", "roles": [ { "character": "Jonas Kahnwald" } ] },
+              { "id": 2, "name": "Lisa Vicari", "profile_path": null, "roles": [ { "character": "Martha Nielsen" } ] },
+              { "id": 3, "name": "Oliver Masucci", "profile_path": null, "roles": [] },
+              { "id": 4, "name": "Jördis Triebel", "profile_path": null, "roles": [ { "character": "Katharina" } ] }
+            ] } }
+            """;
+        Uri? istek = null;
+        var http = new SahteHttp(r => { istek ??= r.RequestUri; return SahteHttp.Json(json); });
+        var s = new TmdbService(new HttpClient(http), new PenroseAyarlari("k", "fb", "https://x/"));
+
+        var d = await s.DetayAsync(MedyaTipi.Dizi, 94997);
+
+        Assert.Equal(4, d.Oyuncular.Count);
+        Assert.Equal("Jonas Kahnwald", d.Oyuncular[0].Karakter);
+        Assert.Null(d.Oyuncular[2].Karakter);
+        Assert.Contains("aggregate_credits", Uri.UnescapeDataString(istek!.Query));
     }
 }

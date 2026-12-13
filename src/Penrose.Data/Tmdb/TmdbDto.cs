@@ -39,6 +39,8 @@ internal sealed class DetayDto : SonucDto
     public BolumDto? NextEpisodeToAir { get; set; }
     public List<SezonOzetDto>? Seasons { get; set; }
     public KadroDto? Credits { get; set; }
+    /// <summary>Dizilerde tüm sezonların kadrosu (credits yalnızca son sezonu verir).</summary>
+    public KadroDto? AggregateCredits { get; set; }
     [System.Text.Json.Serialization.JsonPropertyName("watch/providers")]
     public PlatformSonucDto? WatchProviders { get; set; }
     public SayfaDto<SonucDto>? Recommendations { get; set; }
@@ -81,7 +83,10 @@ internal sealed class OyuncuDto
     public string? Name { get; set; }
     public string? Character { get; set; }
     public string? ProfilePath { get; set; }
+    public List<RolDto>? Roles { get; set; }
 }
+
+internal sealed class RolDto { public string? Character { get; set; } }
 
 internal sealed class PlatformSonucDto { public Dictionary<string, BolgePlatformDto> Results { get; set; } = []; }
 

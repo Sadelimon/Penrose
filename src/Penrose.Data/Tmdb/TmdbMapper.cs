@@ -79,7 +79,8 @@ internal static class TmdbMapper
             Bolumler = s.Episodes.Select(Bolum).OrderBy(b => b.No).ToList(),
         };
 
-    public static Oyuncu Oyuncu(OyuncuDto o) => new(o.Id, o.Name ?? "", Bosa(o.Character), Bosa(o.ProfilePath));
+    public static Oyuncu Oyuncu(OyuncuDto o) =>
+        new(o.Id, o.Name ?? "", Bosa(o.Character ?? o.Roles?.FirstOrDefault()?.Character), Bosa(o.ProfilePath));
 
     public static IReadOnlyList<Platform> Platformlar(PlatformSonucDto? p, string bolge) =>
         p?.Results.GetValueOrDefault(bolge)?.Flatrate?

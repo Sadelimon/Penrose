@@ -45,7 +45,8 @@ public sealed class TmdbService(HttpClient http, PenroseAyarlari ayar) : ITmdbSe
     public async Task<YapimDetay> DetayAsync(MedyaTipi tip, int id, CancellationToken ct = default)
     {
         var yol = $"{tip.TmdbAdi()}/{id}";
-        var d = await GetAsync<DetayDto>(yol, [("append_to_response", "credits,watch/providers,recommendations,similar")], ct);
+        var kadro = tip == MedyaTipi.Dizi ? "aggregate_credits" : "credits";
+        var d = await GetAsync<DetayDto>(yol, [("append_to_response", $"{kadro},watch/providers,recommendations,similar")], ct);
         if (string.IsNullOrWhiteSpace(d.Overview))
         {
             var en = await GetAsync<DetayDto>(yol, [], ct, YedekDil);
@@ -58,7 +59,7 @@ public sealed class TmdbService(HttpClient http, PenroseAyarlari ayar) : ITmdbSe
 
         return new YapimDetay(
             yapim,
-            d.Credits?.Cast.Take(20).Select(TmdbMapper.Oyuncu).ToList() ?? [],
+            (d.AggregateCredits ?? d.Credits)?.Cast.Take(20).Select(TmdbMapper.Oyuncu).ToList() ?? [],
             TmdbMapper.Platformlar(d.WatchProviders, Bolge),
             Liste(d.Recommendations, tip),
             Liste(d.Similar, tip));

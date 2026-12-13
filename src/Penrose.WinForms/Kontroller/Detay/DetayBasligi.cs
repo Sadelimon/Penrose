@@ -1,0 +1,138 @@
+using System.Drawing.Drawing2D;
+using Penrose.Core.Models;
+using Penrose.Core.Servisler;
+using Penrose.WinForms.Altyapi;
+using Penrose.WinForms.Tema;
+
+namespace Penrose.WinForms.Kontroller.Detay;
+
+/// <summary>Detay sayfasının üst bölümü: arka plan, poster, başlık, bilgi satırı ve platform logoları.</summary>
+public sealed class DetayBasligi : Control
+{
+    public const int Yukseklik = 340, PosterX = 0, PosterGenislik = 190;
+    private readonly ITmdbService _tmdb;
+    private readonly GorselYukleyici _gorseller;
+    private YapimDetay? _detay;
+    private Image? _arkaPlan, _poster;
+    private readonly List<(Platform Platform, Image? Logo)> _platformlar = [];
+    private int _surum;
+
+    public DetayBasligi(ITmdbService tmdb, GorselYukleyici gorseller)
+    {
+        _tmdb = tmdb;
+        _gorseller = gorseller;
+        Height = Yukseklik;
+        SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
+    }
+
+    /// <summary>Eylem kontrollerinin yerleşeceği sağ alt alan.</summary>
+    public Rectangle EylemAlani => new(Width - 330, Yukseklik - 150, 330, 130);
+
+    public async Task DoldurAsync(YapimDetay detay)
+    {
+        var surum = ++_surum;
+        _detay = detay;
+        _arkaPlan = _poster = null;
+        _platformlar.Clear();
+        _platformlar.AddRange(detay.Platformlar.Take(6).Select(p => (p, (Image?)null)));
+        Invalidate();
+
+        var y = detay.Yapim;
+        var arka = _gorseller.YukleAsync(_tmdb.GorselUrl(y.ArkaPlanYolu, "w1280"));
+        var poster = _gorseller.YukleAsync(_tmdb.GorselUrl(y.PosterYolu, "w342"));
+        var logolar = detay.Platformlar.Take(6).Select(p => _gorseller.YukleAsync(_tmdb.GorselUrl(p.LogoYolu, "w92"))).ToList();
+        await Task.WhenAll([arka, poster, .. logolar]);
+        if (surum != _surum || IsDisposed) return;
+        _arkaPlan = arka.Result;
+        _poster = poster.Result;
+        for (var i = 0; i < logolar.Count; i++) _platformlar[i] = (_platformlar[i].Platform, logolar[i].Result);
+        Invalidate();
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        Cizim.Kaliteli(g);
+        g.Clear(PenroseTheme.Zemin);
+        if (_detay is null) return;
+        var y = _detay.Yapim;
+
+        var ust = new RectangleF(0, 0, Width, Yukseklik - 40);
+        using (var yol = Cizim.Yuvarlak(ust, 14))
+        {
+            g.SetClip(yol);
+            using (var b = new LinearGradientBrush(ust, PenroseTheme.Phthalo, PenroseTheme.Zemin2, 30f)) g.FillRectangle(b, ust);
+            if (_arkaPlan is not null)
+            {
+                Cizim.Kapla(g, _arkaPlan, ust);
+                using var karart = new SolidBrush(Color.FromArgb(110, PenroseTheme.Zemin));
+                g.FillRectangle(karart, ust);
+            }
+            using (var sol = new LinearGradientBrush(ust, Color.FromArgb(235, PenroseTheme.Zemin2), Color.FromArgb(40, PenroseTheme.Zemin2), 0f))
+                g.FillRectangle(sol, ust);
+            g.ResetClip();
+        }
+        var alt = new RectangleF(0, Yukseklik - 140, Width, 141);
+        using (var b = new LinearGradientBrush(alt, Color.FromArgb(0, PenroseTheme.Zemin), PenroseTheme.Zemin, 90f)) g.FillRectangle(b, alt);
+
+        var posterAlan = new RectangleF(32, 36, PosterGenislik, PosterGenislik * 1.5f);
+        using (var pp = Cizim.Yuvarlak(posterAlan, 10))
+        {
+            using (var golge = new SolidBrush(Color.FromArgb(120, 0, 0, 0)))
+            using (var gp = Cizim.Yuvarlak(RectangleF.Inflate(posterAlan, 3, 3), 12)) g.FillPath(golge, gp);
+            g.SetClip(pp);
+            if (_poster is not null) Cizim.Kapla(g, _poster, posterAlan);
+            else using (var b = new SolidBrush(PenroseTheme.Yuzey)) g.FillRectangle(b, posterAlan);
+            g.ResetClip();
+            using var k = new Pen(Color.FromArgb(50, 255, 255, 255));
+            g.DrawPath(k, pp);
+        }
+
+        var x = posterAlan.Right + 28;
+        var w = Math.Max(200, Width - x - 350);
+        using var etiketF = PenroseTheme.Kalin(9f);
+        using var baslikF = PenroseTheme.Baslik(28f);
+        using var orjF = PenroseTheme.Govde(10f);
+        using var bilgiF = PenroseTheme.Govde(10.5f);
+        using var altin = new SolidBrush(PenroseTheme.Altin);
+        using var metin = new SolidBrush(PenroseTheme.Metin);
+        using var ikincil = new SolidBrush(PenroseTheme.Ikincil);
+
+        g.DrawString(y.Tip == MedyaTipi.Dizi ? "DİZİ" : "FİLM", etiketF, altin, x + 2, 60);
+        var baslikAlan = new RectangleF(x, 78, w, 90);
+        var olcu = g.MeasureString(y.Baslik, baslikF, (int)w);
+        g.DrawString(y.Baslik, baslikF, metin, baslikAlan, new StringFormat { Trimming = StringTrimming.EllipsisWord });
+        var yy = 78 + Math.Min(90, olcu.Height) + 2;
+        if (!string.IsNullOrEmpty(y.OrijinalBaslik) && y.OrijinalBaslik != y.Baslik)
+        {
+            g.DrawString(y.OrijinalBaslik, orjF, ikincil, x + 2, yy);
+            yy += 22;
+        }
+        var parcalar = new[] { y.Yil, string.Join(", ", y.Turler.Take(3).Select(t => t.Ad)), y.SureMetni,
+            y.TmdbPuani > 0 ? $"★ {y.TmdbPuani:0.0}" : null, y is Dizi d && d.BittiMi ? "Tamamlandı" : null }
+            .Where(s => !string.IsNullOrEmpty(s));
+        g.DrawString(string.Join("   ·   ", parcalar), bilgiF, metin, x + 2, yy + 6);
+
+        if (_platformlar.Count > 0)
+        {
+            var py = yy + 44;
+            g.DrawString("İzle:", orjF, ikincil, x + 2, py + 9);
+            var px = x + 44;
+            foreach (var (platform, logo) in _platformlar)
+            {
+                var r = new RectangleF(px, py, 34, 34);
+                using var lp = Cizim.Yuvarlak(r, 8);
+                if (logo is not null) { g.SetClip(lp); g.DrawImage(logo, r); g.ResetClip(); }
+                else
+                {
+                    using var b = new SolidBrush(PenroseTheme.Yuzey);
+                    g.FillPath(b, lp);
+                    using var f = PenroseTheme.Kalin(7f);
+                    g.DrawString(platform.Ad[..Math.Min(3, platform.Ad.Length)], f, metin, r,
+                        new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center });
+                }
+                px += 42;
+            }
+        }
+    }
+}

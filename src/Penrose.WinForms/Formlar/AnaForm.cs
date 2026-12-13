@@ -1,6 +1,7 @@
 using DevExpress.XtraBars.FluentDesignSystem;
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
+using Penrose.Core.Models;
 using Penrose.Core.Servisler;
 using Penrose.WinForms.Altyapi;
 using Penrose.WinForms.Kontroller;
@@ -166,6 +167,21 @@ public sealed class AnaForm : FluentDesignForm
             XtraMessageBox.Show(this, $"{hata}\n\nKeşfet ve detay sayfaları çalışır; listelerin kaydedilemez.",
                 "Penrose", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         await _nav.GitAsync(SayfaAdlari.AnaSayfa);
+        await BaslangicSayfasiAsync();
+    }
+
+    /// <summary>"--sayfa=Kesfet" ya da "--detay=tv_70523" ile belirli bir sayfada açılır (sunum/ekran görüntüsü için).</summary>
+    private async Task BaslangicSayfasiAsync()
+    {
+        foreach (var arg in Environment.GetCommandLineArgs())
+        {
+            if (arg.StartsWith("--sayfa=") && arg["--sayfa=".Length..].Split(':', 2) is var p)
+                await _nav.GitAsync(p[0], p.Length > 1 ? p[1] : null);
+            else if (arg.StartsWith("--detay=") && arg["--detay=".Length..].Split('_') is [var tip, var id] && int.TryParse(id, out var no))
+                await _nav.DetayaGitAsync(MedyaTipiUzanti.Parse(tip) == MedyaTipi.Dizi
+                    ? new Dizi { TmdbId = no, Baslik = "" }
+                    : new Film { TmdbId = no, Baslik = "" });
+        }
     }
 
     private void SayfaDegisti(string ad, string baslik)

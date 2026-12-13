@@ -69,6 +69,7 @@ public sealed class Navigasyon(IServiceProvider servisler)
         try
         {
             await isayfa.YukleAsync(parametre);
+            if (_simdiki?.Ad == ad) SayfaDegisti?.Invoke(ad, isayfa.Baslik);   // başlık yüklemeden sonra netleşebilir
         }
         catch (PenroseException ex)
         {
