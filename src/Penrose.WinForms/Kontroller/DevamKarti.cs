@@ -90,6 +90,7 @@ public sealed class DevamKarti : Control
 
         var x = resimAlan.Right + 14;
         var w = Width - x - 12;
+        var tamW = w;
         using var baslikF = PenroseTheme.Kalin(11f);
         using var altF = PenroseTheme.Govde(9.5f);
         using var kucukF = PenroseTheme.Kalin(8f);
@@ -97,7 +98,7 @@ public sealed class DevamKarti : Control
         using var ikincil = new SolidBrush(PenroseTheme.Ikincil);
         var tek = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap };
 
-        var baslikW = w - (YeniVar ? 48 : 0);
+        var baslikW = tamW - (YeniVar ? 48 : 0);
         g.DrawString(Dizi.Baslik, baslikF, metin, new RectangleF(x, 12, baslikW, 22), tek);
         if (YeniVar)
         {
@@ -112,6 +113,13 @@ public sealed class DevamKarti : Control
         var siradaki = Ilerleme.Siradaki is { } s ? $"Sıradaki: {s.Kod} · {s.Ad}" : "Tüm yayınlanan bölümler izlendi";
         g.DrawString(siradaki, altF, ikincil, new RectangleF(x, 36, w, 20), tek);
 
+        var yuzde = $"%{Math.Floor(Ilerleme.Yuzde):0}";
+        using (var yf = PenroseTheme.Kalin(9f))
+        {
+            var yw = g.MeasureString(yuzde, yf).Width;
+            g.DrawString(yuzde, yf, metin, x + w - yw + 2, 60);
+            w -= (int)yw + 8;
+        }
         var cubuk = new RectangleF(x, 66, w, 6);
         using (var cp = Cizim.Yuvarlak(cubuk, 3))
         using (var b = new SolidBrush(PenroseTheme.Yuzey)) g.FillPath(b, cp);
@@ -122,6 +130,6 @@ public sealed class DevamKarti : Control
             using var b = new SolidBrush(PenroseTheme.Nane);
             g.FillPath(b, dp);
         }
-        g.DrawString($"%{Ilerleme.Yuzde:0} · {Ilerleme.Izlenen}/{Ilerleme.Yayinlanan}", altF, ikincil, x, 84);
+        g.DrawString($"{Ilerleme.Izlenen}/{Ilerleme.Yayinlanan}", altF, ikincil, x, 84);
     }
 }

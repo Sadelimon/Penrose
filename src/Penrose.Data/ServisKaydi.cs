@@ -29,6 +29,7 @@ public static class ServisKaydi
             s.AddSingleton<IUserDataService>(sp => new FirebaseUserDataService(genel, ayar, sp.GetRequiredService<IAuthService>()));
         }
         s.AddSingleton<Takip.TakipServisi>();
+        s.AddSingleton(sp => new Takip.YeniBolumServisi(sp.GetRequiredService<ITmdbService>(), sp.GetRequiredService<IUserDataService>()));
         s.AddSingleton(sp => new Oneriler.OneriServisi(sp.GetRequiredService<ITmdbService>()));
         // Görseller de TMDB'den geldiği için aynı DoH istemcisi kullanılır.
         s.AddKeyedSingleton("tmdb", tmdbIstemcisi);

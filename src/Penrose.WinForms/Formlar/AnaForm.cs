@@ -1,8 +1,10 @@
+using DevExpress.XtraBars.Alerter;
 using DevExpress.XtraBars.FluentDesignSystem;
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
 using Penrose.Core.Models;
 using Penrose.Core.Servisler;
+using Penrose.Data.Takip;
 using Penrose.WinForms.Altyapi;
 using Penrose.WinForms.Kontroller;
 using Penrose.WinForms.Sayfalar;
@@ -16,6 +18,8 @@ public sealed class AnaForm : FluentDesignForm
     private readonly Navigasyon _nav;
     private readonly UygulamaDurumu _durum;
     private readonly IAuthService _auth;
+    private readonly YeniBolumServisi _yeniBolumler;
+    private readonly AlertControl _uyari = new() { AutoFormDelay = 8000, FormShowingEffect = AlertFormShowingEffect.SlideHorizontal, FormMaxCount = 6 };
     private readonly AccordionControl _menu = new();
     private readonly NavigationFrame _cerceve = new() { Dock = DockStyle.Fill };
     private readonly Dictionary<string, AccordionControlElement> _ogeler = [];
@@ -26,11 +30,17 @@ public sealed class AnaForm : FluentDesignForm
 
     public bool CikisYapildi { get; private set; }
 
-    public AnaForm(Navigasyon nav, UygulamaDurumu durum, IAuthService auth)
+    public AnaForm(Navigasyon nav, UygulamaDurumu durum, IAuthService auth, YeniBolumServisi yeniBolumler)
     {
         _nav = nav;
         _durum = durum;
         _auth = auth;
+        _yeniBolumler = yeniBolumler;
+        _uyari.AppearanceCaption.Font = PenroseTheme.Kalin(10.5f);
+        _uyari.AppearanceCaption.Options.UseFont = true;
+        _uyari.AppearanceText.Font = PenroseTheme.Govde(9.5f);
+        _uyari.AppearanceText.Options.UseFont = true;
+        _uyari.AlertClick += async (_, e) => { if (e.Info.Tag is Yapim y) { Activate(); await _nav.DetayaGitAsync(y); } };
         Text = "Penrose";
         IconOptions.SvgImage = Ikonlar.Logo;
         ClientSize = new Size(1400, 880);
@@ -166,6 +176,7 @@ public sealed class AnaForm : FluentDesignForm
         if (_durum.VeriHatasi is { } hata)
             XtraMessageBox.Show(this, $"{hata}\n\nKeşfet ve detay sayfaları çalışır; listelerin kaydedilemez.",
                 "Penrose", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        _ = YeniBolumleriKontrolEtAsync();
         await _nav.GitAsync(SayfaAdlari.AnaSayfa);
         await BaslangicSayfasiAsync();
     }
@@ -184,6 +195,22 @@ public sealed class AnaForm : FluentDesignForm
         }
     }
 
+    /// <summary>Arka planda yeni bölüm kontrolü; en çok 5 bildirim, fazlası tek özet bildirimde.</summary>
+    private async Task YeniBolumleriKontrolEtAsync()
+    {
+        if (_durum.VeriHatasi is not null) return;
+        IReadOnlyList<Penrose.Core.Takip.YeniBolum> yeni;
+        try { yeni = await _yeniBolumler.KontrolEtAsync(_durum.Kutuphane); }
+        catch (PenroseException) { return; }   // bildirim gelmezse uygulama yine çalışır
+        if (IsDisposed) return;
+        _durum.YeniBolumleriAyarla(yeni);
+        var ikon = Cizim.SvgResim(Ikonlar.Logo, 32);
+        foreach (var y in yeni.Take(5))
+            _uyari.Show(this, new AlertInfo(y.Dizi.Baslik, $"{y.Bolum.Kod} · {y.Bolum.Ad} yayınlandı", ikon) { Tag = y.Dizi });
+        if (yeni.Count > 5)
+            _uyari.Show(this, new AlertInfo("Penrose", $"ve {yeni.Count - 5} bölüm daha yayınlandı — Takip Ettiklerim'e bak.", ikon));
+    }
+
     private void SayfaDegisti(string ad, string baslik)
     {
         _baslik.Text = baslik;
@@ -196,7 +223,7 @@ public sealed class AnaForm : FluentDesignForm
     {
         if (_takipOgesi is null) return;
         var n = _durum.YeniBolumler.Select(y => y.Dizi.TmdbId).Distinct().Count();
-        _takipOgesi.Text = n > 0 ? $"Takip Ettiklerim  ({n} yeni)" : "Takip Ettiklerim";
+        _takipOgesi.Text = n > 0 ? $"Takip Ettiklerim ({n})" : "Takip Ettiklerim";
     }
 
     private void CikisYap()

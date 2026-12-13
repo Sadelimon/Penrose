@@ -35,3 +35,20 @@ public class DemoVerisiTests
         Assert.NotEmpty(await s.TumBolumIzlemeleriAsync());
     }
 }
+
+public class DemoTamamlamaTests
+{
+    [Fact]
+    public async Task Buraya_kadar_hedefleri_gercek_sezonlara_gore_isaretlenir()
+    {
+        var tmdb = new SahteTmdb();
+        tmdb.Diziler[4614] = new Dizi { TmdbId = 4614, Baslik = "NCIS", Sezonlar =
+            [TestVerisi.S(1, TestVerisi.Yayinda(1, 1), TestVerisi.Yayinda(1, 2)), TestVerisi.S(2, TestVerisi.Yayinda(2, 1), TestVerisi.Yayinda(2, 2))] };
+        var veri = new BellekUserDataService();
+
+        await BellekUserDataService.DemoBolumleriniTamamlaAsync(veri, tmdb, [(4614, new BolumAnahtari(2, 1))], TestVerisi.Bugun);
+
+        Assert.Equal(3, (await veri.IzlenenBolumlerAsync(4614)).Count);
+        Assert.DoesNotContain(new BolumAnahtari(2, 2), await veri.IzlenenBolumlerAsync(4614));
+    }
+}

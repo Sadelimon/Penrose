@@ -40,10 +40,30 @@ public sealed class BellekUserDataService : IUserDataService
         Ekle(1399, MedyaTipi.Dizi, "Game of Thrones", IzlemeDurumu.Bitti, 90, 9);
         for (var se = 1; se <= 8; se++) Izle(1399, se, se < 7 ? 10 : se == 7 ? 7 : 6, 90 + (8 - se) * 20);
         Ekle(66732, MedyaTipi.Dizi, "Stranger Things", IzlemeDurumu.Izlenecek, 10);
+        Ekle(4614, MedyaTipi.Dizi, "NCIS", IzlemeDurumu.Izleniyor, 8, 7);          // yayında: yeni bölüm bildirimi
+        Ekle(79744, MedyaTipi.Dizi, "The Rookie", IzlemeDurumu.Izleniyor, 12, 8);  // yeni sezon takvimde
         Ekle(27205, MedyaTipi.Film, "Başlangıç", IzlemeDurumu.Izlendi, 15, 10, favori: true);
         Ekle(157336, MedyaTipi.Film, "Yıldızlararası", IzlemeDurumu.Izlendi, 45, 9);
         Ekle(693134, MedyaTipi.Film, "Dune: Çöl Gezegeni Bölüm İki", IzlemeDurumu.Izlenecek, 5);
         return s;
+    }
+
+    /// <summary>Demo'da sezon sayısı bilinmeyen diziler: hedef bölüme kadar (dahil) yayınlanmış her şeyi işaretler.</summary>
+    public static readonly IReadOnlyList<(int DiziId, BolumAnahtari Hedef)> DemoBurayaKadar =
+        [(4614, new BolumAnahtari(24, 7)), (79744, new BolumAnahtari(8, 18))];
+
+    public static async Task DemoBolumleriniTamamlaAsync(BellekUserDataService veri, ITmdbService tmdb,
+        IEnumerable<(int DiziId, BolumAnahtari Hedef)> hedefler, DateOnly bugun)
+    {
+        foreach (var (id, hedef) in hedefler)
+        {
+            try
+            {
+                var dizi = await tmdb.DiziTumSezonlarAsync(id);
+                await veri.BolumleriIsaretleAsync(id, Core.Takip.IlerlemeHesaplayici.BurayaKadar(dizi.Sezonlar, hedef, bugun), true);
+            }
+            catch (PenroseException) { /* çevrimdışı demo: dizi ilerlemesiz kalır */ }
+        }
     }
 
     public Task<IReadOnlyList<KutuphaneKaydi>> KutuphaneAsync(CancellationToken ct = default) =>

@@ -40,6 +40,10 @@ internal static class Program
 
         SplashScreenManager.ShowForm(typeof(AcilisEkrani));
         var oturumAcik = Task.Run(() => auth.KayitliOturumuAcAsync()).GetAwaiter().GetResult();
+        if (servisler.GetRequiredService<IUserDataService>() is Penrose.Data.Demo.BellekUserDataService demoVeri)
+            Task.Run(() => Penrose.Data.Demo.BellekUserDataService.DemoBolumleriniTamamlaAsync(demoVeri,
+                servisler.GetRequiredService<ITmdbService>(), Penrose.Data.Demo.BellekUserDataService.DemoBurayaKadar,
+                DateOnly.FromDateTime(DateTime.Now))).GetAwaiter().GetResult();
         SplashScreenManager.CloseForm(false);
 
         while (true)

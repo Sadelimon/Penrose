@@ -49,5 +49,4 @@ public abstract class YerTutucuSayfa : SayfaTemeli
     public override Task YukleAsync(object? parametre) => Task.CompletedTask;
 }
 
-public sealed class TakvimSayfasi : YerTutucuSayfa { public override string Baslik => "Takvim"; }
 public sealed class ProfilSayfasi : YerTutucuSayfa { public override string Baslik => "Profil"; }

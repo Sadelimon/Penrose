@@ -208,7 +208,7 @@ public sealed class DetaySayfasi : SayfaTemeli
     private DiziIlerlemesi IlerlemeyiGoster()
     {
         var ilerleme = IlerlemeHesaplayici.Hesapla(_dizi!.Sezonlar, _izlenenler, Bugun);
-        _ilerlemeEtiket.Text = $"{ilerleme.Izlenen} / {ilerleme.Yayinlanan} bölüm  ·  %{ilerleme.Yuzde:0}" +
+        _ilerlemeEtiket.Text = $"{ilerleme.Izlenen} / {ilerleme.Yayinlanan} bölüm  ·  %{Math.Floor(ilerleme.Yuzde):0}" +
                                (ilerleme.Toplam > ilerleme.Yayinlanan ? $"  ·  {ilerleme.Toplam - ilerleme.Yayinlanan} bölüm henüz yayınlanmadı" : "");
         _ilerlemeCubugu.Oran = ilerleme.Yuzde / 100.0;
         return ilerleme;
