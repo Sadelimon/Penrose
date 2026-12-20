@@ -34,4 +34,32 @@
     <None Include="..\..\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\appsettings.json')" />
   </ItemGroup>
 
+  <!-- Visual Studio bu dosyaları çift tıklayınca tasarımcıda açsın. -->
+  <ItemGroup>
+    <Compile Update="Formlar\AcilisEkrani.cs" SubType="Form" />
+    <Compile Update="Formlar\AnaForm.cs" SubType="Form" />
+    <Compile Update="Formlar\GirisForm.cs" SubType="Form" />
+    <Compile Update="Formlar\KayitForm.cs" SubType="Form" />
+    <Compile Update="Sayfalar\AnaSayfa.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\DetaySayfasi.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\KesfetSayfasi.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\ListelerSayfasi.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\ProfilSayfasi.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\SeninIcinSayfasi.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\TakipSayfasi.cs" SubType="UserControl" />
+    <Compile Update="Sayfalar\TakvimSayfasi.cs" SubType="UserControl" />
+    <Compile Update="Formlar\AcilisEkrani.Designer.cs" DependentUpon="AcilisEkrani.cs" />
+    <Compile Update="Formlar\AnaForm.Designer.cs" DependentUpon="AnaForm.cs" />
+    <Compile Update="Formlar\GirisForm.Designer.cs" DependentUpon="GirisForm.cs" />
+    <Compile Update="Formlar\KayitForm.Designer.cs" DependentUpon="KayitForm.cs" />
+    <Compile Update="Sayfalar\AnaSayfa.Designer.cs" DependentUpon="AnaSayfa.cs" />
+    <Compile Update="Sayfalar\DetaySayfasi.Designer.cs" DependentUpon="DetaySayfasi.cs" />
+    <Compile Update="Sayfalar\KesfetSayfasi.Designer.cs" DependentUpon="KesfetSayfasi.cs" />
+    <Compile Update="Sayfalar\ListelerSayfasi.Designer.cs" DependentUpon="ListelerSayfasi.cs" />
+    <Compile Update="Sayfalar\ProfilSayfasi.Designer.cs" DependentUpon="ProfilSayfasi.cs" />
+    <Compile Update="Sayfalar\SeninIcinSayfasi.Designer.cs" DependentUpon="SeninIcinSayfasi.cs" />
+    <Compile Update="Sayfalar\TakipSayfasi.Designer.cs" DependentUpon="TakipSayfasi.cs" />
+    <Compile Update="Sayfalar\TakvimSayfasi.Designer.cs" DependentUpon="TakvimSayfasi.cs" />
+  </ItemGroup>
+
 </Project>
