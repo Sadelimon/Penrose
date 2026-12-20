@@ -1,8 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Penrose.WinForms/Penrose.WinForms.csproj" DefaultStartup="true" />
     <Project Path="src/Penrose.Core/Penrose.Core.csproj" />
     <Project Path="src/Penrose.Data/Penrose.Data.csproj" />
-    <Project Path="src/Penrose.WinForms/Penrose.WinForms.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Penrose.Tests/Penrose.Tests.csproj" />

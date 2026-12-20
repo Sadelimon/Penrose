@@ -3,7 +3,7 @@ using DevExpress.Utils.Svg;
 
 namespace Penrose.WinForms.Tema;
 
-/// <summary>Uygulamanın SVG ikonları ve (geçici) logosu. Renkler paletle uyumlu sabit tonlar.</summary>
+/// <summary>Uygulamanın SVG ikonları ve logosu. Renkler paletle uyumlu sabit tonlar.</summary>
 public static class Ikonlar
 {
     private const string Ik = "#8FAA9B";
@@ -15,11 +15,16 @@ public static class Ikonlar
     private static string Cizgi(string d, string renk = Ik, double kalinlik = 1.8) =>
         $"""<path d="{d}" fill="none" stroke="{renk}" stroke-width="{kalinlik.ToString(System.Globalization.CultureInfo.InvariantCulture)}" stroke-linecap="round" stroke-linejoin="round"/>""";
 
-    /// <summary>Geçici logo: Penrose üçgeni çizgileri (oynat yönünde).</summary>
+    /// <summary>Logo: üç tonda üç çubuğun birbirine geçtiği Penrose üçgeni (oynat yönünde). Simge dosyası: penrose.ico.</summary>
     public const string LogoSvg = """
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+          <path d="M19.5 92.9 L19.5 95 L19.4 95.7 L19.2 96.3 L18.9 96.9 L18.5 97.5 L17.9 97.9 L17.3 98.2 L16.7 98.4 L16 98.5 L15.3 98.4 L14.7 98.2 L14.1 97.9 L13.5 97.5 L13.1 96.9 L12.9 96.6 Z" fill="#4CC38A"/>
+          <path d="M12.5 12 L12.6 11.3 L12.8 10.7 L13.1 10.1 L13.5 9.5 L14.1 9.1 L14.7 8.8 L15.3 8.6 L16 8.5 L16.7 8.6 L17.3 8.8 L17.9 9.1 L18.5 9.5 L18.9 10.1 L19.2 10.7 L19.4 11.3 L19.5 12 L19.5 79.2 L12.5 83.1 Z" fill="#4CC38A"/>
+          <path d="M86.6 44.6 L88.4 43.5 L89 43.3 L89.7 43.1 L90.4 43.1 L91.1 43.2 L91.7 43.5 L92.3 43.8 L92.8 44.3 L93.2 44.9 L93.4 45.5 L93.6 46.2 L93.6 46.9 L93.5 47.5 L93.2 48.2 L93.2 48.3 Z" fill="#2E8A5E"/>
+          <path d="M17.7 91.1 L17.1 91.3 L16.4 91.5 L15.7 91.5 L15 91.4 L14.4 91.1 L13.8 90.7 L13.3 90.3 L12.9 89.7 L12.7 89.1 L12.5 88.4 L12.5 87.7 L12.6 87 L12.9 86.4 L13.3 85.8 L13.7 85.3 L14.3 84.9 L74.3 51.4 L81.4 55.4 Z" fill="#2E8A5E"/>
+          <path d="M10 12.7 L8.2 11.6 L7.6 11.3 L7.1 10.8 L6.8 10.2 L6.5 9.5 L6.4 8.9 L6.4 8.2 L6.6 7.5 L6.8 6.9 L7.2 6.3 L7.7 5.8 L8.3 5.5 L8.9 5.2 L9.6 5.1 L10 5.1 Z" fill="#7FDDB0"/>
+          <path d="M85.7 46.9 L86.3 47.3 L86.7 47.8 L87.1 48.4 L87.4 49 L87.5 49.7 L87.5 50.4 L87.3 51.1 L87.1 51.7 L86.7 52.3 L86.2 52.7 L85.6 53.1 L85 53.4 L84.3 53.5 L83.6 53.5 L82.9 53.3 L82.3 53.1 L22 19.4 L22 11.3 Z" fill="#7FDDB0"/>
           <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 12 L16 88 L84 50 Z" stroke="#4CC38A" stroke-width="7"/>
             <path d="M28 30 L28 70 L64 50 L36 34.5" stroke="#2E8A5E" stroke-width="5.5"/>
             <path d="M38 43 L38 58 L51 50.5" stroke="#D9A94E" stroke-width="5"/>
           </g>

@@ -349,7 +349,6 @@ Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üz
 ## 6.2. Kısıtlar ve Eksiklikler
 - DevExpress lisansı deneme sürümünde. Açılışta DevExpress tanıtım penceresi ve derlemede `DX1000` uyarısı çıkar.
 - Bildirimler uygulama açıkken çalışır (arka plan servisi yok).
-- Logo geçici; son hali tasarım aşamasında.
 
 ## 6.3. Gelecek Planları
 - Arkadaş takibi ve liste paylaşımı
