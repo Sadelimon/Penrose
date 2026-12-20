@@ -22,7 +22,7 @@
 ## 1.1. Projenin Tanıtılması
 **Penrose**, film ve dizi izleyenler için bir Windows masaüstü uygulamasıdır. Kullanıcı hesabıyla giriş yapılır. Trend ve popüler yapımlar keşfedilir, filmler ve diziler kişisel listelere eklenir. Diziler **bölüm bölüm** takip edilir: hangi bölümün izlendiği, sıradaki bölüm ve ilerleme yüzdesi her an görülür. Uygulama ayrıca kullanıcının puanlarına, favorilerine ve izlediklerine göre **kişisel öneriler** sunar. Takip edilen dizilerde yeni bölüm yayınlandığında bildirim gösterir.
 
-Arayüz baştan sona **DevExpress WinForms 25.2** bileşenleriyle kuruldu. Tema koyu ve modern. Ana renk *phthalo yeşili* (`#123524`), vurgu rengi altın, "izlendi" rengi nane yeşili.
+Arayüz baştan sona **DevExpress WinForms 26.2** bileşenleriyle kuruldu. Tema koyu ve modern. Ana renk *phthalo yeşili* (`#123524`), vurgu rengi altın, "izlendi" rengi nane yeşili.
 
 ## 1.2. Projenin Amacı
 - Dağınık içerik bilgisini (özet, oyuncular, yayın platformları, bölüm listeleri) tek ekranda toplamak.
@@ -65,7 +65,7 @@ Arayüz baştan sona **DevExpress WinForms 25.2** bileşenleriyle kuruldu. Tema 
 - **DPAPI** (`ProtectedData`): oturum dosyasını kullanıcıya özel şifreleme
 
 ### 1.4.2. Arayüz
-- **DevExpress WinForms 25.2**: `FluentDesignForm`, `AccordionControl`, `NavigationFrame`, `TabPane`, `SchedulerControl`, `ChartControl`, `AlertControl`, `SplashScreenManager`, `RatingControl`, `CheckedComboBoxEdit`, `RadioGroup`, `SpinEdit`, `ComboBoxEdit`, `CheckButton`, `PopupMenu`/`BarManager`, `XtraScrollableControl`, `XtraMessageBox`
+- **DevExpress WinForms 26.2**: `FluentDesignForm`, `AccordionControl`, `NavigationFrame`, `TabPane`, `SchedulerControl`, `ChartControl`, `AlertControl`, `SplashScreenManager`, `RatingControl`, `CheckedComboBoxEdit`, `RadioGroup`, `SpinEdit`, `ComboBoxEdit`, `CheckButton`, `PopupMenu`/`BarManager`, `XtraScrollableControl`, `XtraMessageBox`
 - WXI "Darkness" teması, SVG paleti kodla Penrose renklerine çevrildi
 - GDI+ ile özel çizilmiş kontroller: poster kartı, vitrin, bölüm ızgarası, devam kartı, istatistik kutusu
 
@@ -373,7 +373,7 @@ Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya ser
 
 # 8. KURULUM VE ÇALIŞTIRMA
 
-**Gereksinimler:** Windows 10/11, .NET 10 SDK, DevExpress WinForms 25.2 (NuGet kaynağı tanımlı olmalı).
+**Gereksinimler:** Windows 10/11, .NET 10 SDK, DevExpress WinForms 26.2 (NuGet kaynağı tanımlı olmalı).
 
 1. `appsettings.example.json` dosyasını `appsettings.json` olarak kopyalayın, TMDB API anahtarını ve Firebase bilgilerini (API anahtarı, veritabanı adresi) yazın. Bu dosya git'e eklenmez.
 2. Firebase konsolunda **Authentication → E-posta/Şifre** yöntemini açın, **Realtime Database**'i etkinleştirin ve **Rules** sekmesine `firebase.rules.json` içeriğini yapıştırın.
