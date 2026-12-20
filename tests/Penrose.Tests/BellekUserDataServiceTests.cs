@@ -52,3 +52,19 @@ public class DemoTamamlamaTests
         Assert.DoesNotContain(new BolumAnahtari(2, 2), await veri.IzlenenBolumlerAsync(4614));
     }
 }
+
+public class DemoAfisTests
+{
+    [Fact]
+    public async Task Afisi_olmayan_kayitlar_TMDB_afisiyle_tamamlanir()
+    {
+        var tmdb = new SahteTmdb();
+        tmdb.Detaylar["movie_27205"] = new YapimDetay(new Film { TmdbId = 27205, Baslik = "Başlangıç", PosterYolu = "/afis.jpg" }, [], [], [], []);
+        var veri = new BellekUserDataService();
+        await veri.KaydetAsync(new KutuphaneKaydi { TmdbId = 27205, Tip = MedyaTipi.Film, Baslik = "Başlangıç" });
+
+        await BellekUserDataService.DemoAfisleriniTamamlaAsync(veri, tmdb);
+
+        Assert.Equal("/afis.jpg", Assert.Single(await veri.KutuphaneAsync()).PosterYolu);
+    }
+}

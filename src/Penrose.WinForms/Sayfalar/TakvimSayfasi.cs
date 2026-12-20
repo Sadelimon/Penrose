@@ -12,7 +12,7 @@ namespace Penrose.WinForms.Sayfalar;
 /// <summary>Önümüzdeki 60 günün bölüm ve vizyon takvimi (salt okunur SchedulerControl; Ay ve Ajanda görünümü).</summary>
 public sealed partial class TakvimSayfasi : SayfaTemeli
 {
-    private const int DiziEtiketi = 1, FilmEtiketi = 2;
+    private const int DiziEtiketi = 1, FilmEtiketi = 2, GunSayisi = 60;
     private readonly YeniBolumServisi _servis;
     private readonly UygulamaDurumu _durum;
     private readonly Navigasyon _nav;
@@ -32,6 +32,8 @@ public sealed partial class TakvimSayfasi : SayfaTemeli
 
         _takvim.PopupMenuShowing += (_, e) => e.Menu.Items.Clear();
         _takvim.Start = DateTime.Today;
+        _takvim.AgendaView.DayCount = GunSayisi;
+        _takvim.AgendaView.NavigationButtonVisibility = NavigationButtonVisibility.Never;
         _takvim.DoubleClick += (_, _) =>
         {
             if (_takvim.SelectedAppointments.FirstOrDefault()?.CustomFields["Yapim"] is Yapim y) _ = _nav.DetayaGitAsync(y);
@@ -48,10 +50,14 @@ public sealed partial class TakvimSayfasi : SayfaTemeli
     private void GorunumSec(SchedulerViewType tur)
     {
         _takvim.ActiveViewType = tur;
-        PenroseTheme.Dugme(_ay, birincil: tur == SchedulerViewType.Month);
-        PenroseTheme.Dugme(_ajanda, birincil: tur == SchedulerViewType.Agenda);
-        if (tur != SchedulerViewType.Month) { _ay.Appearance.Options.UseBackColor = false; }
-        if (tur != SchedulerViewType.Agenda) { _ajanda.Appearance.Options.UseBackColor = false; }
+        _takvim.Start = DateTime.Today;
+        foreach (var (dugme, secili) in new[] { (_ay, tur == SchedulerViewType.Month), (_ajanda, tur == SchedulerViewType.Agenda) })
+        {
+            PenroseTheme.Dugme(dugme, birincil: secili);
+            if (secili) continue;
+            dugme.Appearance.Options.UseBackColor = dugme.Appearance.Options.UseForeColor = false;
+            dugme.AppearanceHovered.Options.UseBackColor = dugme.AppearancePressed.Options.UseBackColor = false;
+        }
     }
 
     public override async Task YukleAsync(object? parametre)

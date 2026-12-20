@@ -72,6 +72,14 @@ public sealed class BellekUserDataService : IUserDataService
         }
     }
 
+    /// <summary>Demo kayıtlarının afişlerini TMDB'den alır (gerçek kullanımda afiş, kayıt eklenirken saklanır).</summary>
+    public static Task DemoAfisleriniTamamlaAsync(BellekUserDataService veri, ITmdbService tmdb) =>
+        Task.WhenAll(veri._kutuphane.Values.Where(k => k.PosterYolu is null).Select(async k =>
+        {
+            try { k.PosterYolu = (await tmdb.DetayAsync(k.Tip, k.TmdbId)).Yapim.PosterYolu; }
+            catch (PenroseException) { /* çevrimdışı demo: afiş yerine ad görünür */ }
+        }));
+
     public Task<IReadOnlyList<KutuphaneKaydi>> KutuphaneAsync(CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<KutuphaneKaydi>>(_kutuphane.Values.ToList());
 

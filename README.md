@@ -304,7 +304,7 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 # 5. DOĞRULAMA VE GEÇERLEME
 
 ## 5.1. Birim Testleri (xUnit)
-`dotnet test Penrose.slnx --filter "Kategori!=Canli"` → **111 test, hepsi başarılı.** Canlı TMDB testleri (`Kategori=Canli`, 2 test) ağ gerektirir.
+`dotnet test Penrose.slnx --filter "Kategori!=Canli"` → **112 test, hepsi başarılı.** Canlı TMDB testleri (`Kategori=Canli`, 2 test) ağ gerektirir.
 
 | Test sınıfı | Ne doğrulanıyor |
 |---|---|
@@ -345,7 +345,7 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 # 6. SONUÇ
 
 ## 6.1. Genel Değerlendirme
-Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üzerine bölüm düzeyinde takip, gerekçeli öneri, yeni bölüm bildirimi, takvim ve istatistik ekliyor. Arayüz tamamen DevExpress WinForms'a taşındı. İş kuralları arayüzden ayrıldı ve 111 birim testiyle güvence altına alındı.
+Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üzerine bölüm düzeyinde takip, gerekçeli öneri, yeni bölüm bildirimi, takvim ve istatistik ekliyor. Arayüz tamamen DevExpress WinForms'a taşındı. İş kuralları arayüzden ayrıldı ve 112 birim testiyle güvence altına alındı.
 
 ## 6.2. Kısıtlar ve Eksiklikler
 - DevExpress lisansı deneme sürümünde. Açılışta DevExpress tanıtım penceresi ve derlemede `DX1000` uyarısı çıkar.
@@ -390,3 +390,8 @@ Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya ser
    ```powershell
    dotnet test Penrose.slnx --filter "Kategori!=Canli"
    ```
+6. Kurulum dosyası (`PenroseKurulum.exe`) üretmek için:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File kurulum/olustur.ps1
+   ```
+   Çıktı `publish\` klasörüne yazılır. `appsettings.json` kurulumun içine girdiği için dosyayı herkese açık bir yere koymayın.
