@@ -1,50 +1,16 @@
-using DevExpress.XtraEditors;
 using Penrose.Core.Servisler;
-using Penrose.WinForms.Tema;
 
 namespace Penrose.WinForms.Formlar;
 
-public sealed class KayitForm : XtraForm
+/// <summary>Yeni hesap oluşturma penceresi.</summary>
+public sealed partial class KayitForm : PenroseForm
 {
     private readonly IAuthService _auth;
-    private readonly TextEdit _ad = new(), _eposta = new(), _sifre = new(), _tekrar = new();
-    private readonly SimpleButton _kayit = new() { Text = "Hesap Oluştur" };
-    private readonly LabelControl _hata;
 
     public KayitForm(IAuthService auth)
     {
         _auth = auth;
-        Text = "Penrose — Kayıt Ol";
-        IconOptions.SvgImage = Ikonlar.Logo;
-        StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(500, 560);
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = MinimizeBox = false;
-        Appearance.BackColor = PenroseTheme.Zemin;
-        Appearance.Options.UseBackColor = true;
-
-        var baslik = PenroseTheme.Etiket("Penrose'a katıl", PenroseTheme.Baslik(22f), PenroseTheme.Metin);
-        var alt = PenroseTheme.Etiket("Listelerin her bilgisayarda seninle.", PenroseTheme.Govde(11f), PenroseTheme.Ikincil);
-        _hata = PenroseTheme.Etiket("", PenroseTheme.Kalin(10f), PenroseTheme.Altin);
-        _hata.AutoSizeMode = LabelAutoSizeMode.Vertical;
-        _hata.Width = 380;
-        PenroseTheme.Kutu(_ad, "Görünen ad");
-        PenroseTheme.Kutu(_eposta, "E-posta");
-        PenroseTheme.Kutu(_sifre, "Şifre (en az 6 karakter)");
-        PenroseTheme.Kutu(_tekrar, "Şifre tekrar");
-        _sifre.Properties.UseSystemPasswordChar = _tekrar.Properties.UseSystemPasswordChar = true;
-        PenroseTheme.Dugme(_kayit, birincil: true);
-        _kayit.Height = 42;
-
-        var y = 40;
-        foreach (var (c, h) in new (Control, int)[] { (baslik, 44), (alt, 50), (_ad, 52), (_eposta, 52), (_sifre, 52), (_tekrar, 60), (_kayit, 56), (_hata, 40) })
-        {
-            c.Location = new Point(60, y);
-            if (c is not LabelControl) c.Width = 380;
-            Controls.Add(c);
-            y += h;
-        }
-
+        InitializeComponent();
         _kayit.Click += async (_, _) => await KayitAsync();
     }
 

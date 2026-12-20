@@ -11,7 +11,7 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Sayfalar;
 
 /// <summary>Vitrin → İzlemeye devam et → Senin için → Bu hafta.</summary>
-public sealed class AnaSayfa : SayfaTemeli
+public sealed partial class AnaSayfa : SayfaTemeli
 {
     private const int EnFazlaDevam = 6;
     private readonly ITmdbService _tmdb;
@@ -22,52 +22,23 @@ public sealed class AnaSayfa : SayfaTemeli
     private readonly Navigasyon _nav;
     private readonly GorselYukleyici _gorseller;
 
-    private readonly XtraScrollableControl _kaydirma = new() { Dock = DockStyle.Fill };
-    private readonly TableLayoutPanel _yigin = new() { ColumnCount = 1, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.Transparent, Location = Point.Empty };
-    private readonly VitrinKontrolu _vitrin;
-    private readonly LabelControl _devamBaslik;
-    private readonly FlowLayoutPanel _devamAkis = new() { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, BackColor = Color.Transparent };
-    private readonly BosDurum _devamBos = new();
-    private readonly PosterSirasi _seninIcin;
-    private readonly LabelControl _haftaBaslik;
-    private readonly FlowLayoutPanel _haftaAkis = new() { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, BackColor = Color.Transparent };
-    private readonly LabelControl _haftaBos;
-
     private Dictionary<int, DiziTakip> _diziler = [];
 
     public AnaSayfa(ITmdbService tmdb, TakipIslemleri islemler, OneriServisi oneriler, TakipServisi takip, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
     {
         _tmdb = tmdb; _islemler = islemler; _oneriler = oneriler; _takip = takip; _durum = durum; _nav = nav; _gorseller = gorseller;
-        Padding = new Padding(28, 4, 12, 12);
-
-        _vitrin = new VitrinKontrolu(tmdb, gorseller) { Margin = new Padding(0, 0, 0, 26) };
+        InitializeComponent();
+        _vitrin.Bagla(tmdb, gorseller);
+        _seninIcin.Bagla(tmdb, gorseller);
         _vitrin.ListedeMi = y => _durum.Bul(y.Anahtar) is not null;
         _vitrin.Detay += y => _ = _nav.DetayaGitAsync(y);
         _vitrin.TakibeAl += y => _ = TakibeAlAsync(y);
-
-        _devamBaslik = Bolum("İzlemeye Devam Et");
-        _devamBos.Height = 130;
-        _seninIcin = new PosterSirasi(tmdb, gorseller, "Senin İçin", "Puanların ve izlediklerine göre") { Margin = new Padding(0, 10, 0, 10) };
         _seninIcin.Secildi += y => _ = _nav.DetayaGitAsync(y);
-        _haftaBaslik = Bolum("Bu Hafta");
-        _haftaBos = PenroseTheme.Etiket("Takip ettiğin dizilerde bu hafta yeni bölüm yok.", PenroseTheme.Govde(10.5f), PenroseTheme.Ikincil);
-        _haftaBos.Margin = new Padding(2, 0, 0, 20);
-
-        _yigin.Controls.AddRange([_vitrin, _devamBaslik, _devamAkis, _devamBos, _seninIcin, _haftaBaslik, _haftaAkis, _haftaBos]);
-        _kaydirma.Controls.Add(_yigin);
         _kaydirma.Resize += (_, _) => Genislikleri();
-        Controls.Add(_kaydirma);
         _durum.Degisti += () => { if (!IsDisposed) _vitrin.DurumuYenile(); };
     }
 
     public override string Baslik => "Ana Sayfa";
-
-    private static LabelControl Bolum(string metin)
-    {
-        var l = PenroseTheme.Etiket(metin, PenroseTheme.Kalin(14f), PenroseTheme.Metin);
-        l.Margin = new Padding(0, 4, 0, 10);
-        return l;
-    }
 
     private void Genislikleri()
     {

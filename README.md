@@ -67,6 +67,7 @@ Arayüz baştan sona **DevExpress WinForms 26.2** bileşenleriyle kuruldu. Tema 
 ### 1.4.2. Arayüz
 - **DevExpress WinForms 26.2**: `FluentDesignForm`, `AccordionControl`, `NavigationFrame`, `TabPane`, `SchedulerControl`, `ChartControl`, `AlertControl`, `SplashScreenManager`, `RatingControl`, `CheckedComboBoxEdit`, `RadioGroup`, `SpinEdit`, `ComboBoxEdit`, `CheckButton`, `PopupMenu`/`BarManager`, `XtraScrollableControl`, `XtraMessageBox`
 - WXI "Darkness" teması, SVG paleti kodla Penrose renklerine çevrildi
+- Bütün formlar ve sayfalar Visual Studio / DevExpress tasarımcısında açılır (`*.Designer.cs`): `GirisForm.cs` gibi bir dosyaya çift tıkla
 - GDI+ ile özel çizilmiş kontroller: poster kartı, vitrin, bölüm ızgarası, devam kartı, istatistik kutusu
 
 ### 1.4.3. Entegrasyonlar

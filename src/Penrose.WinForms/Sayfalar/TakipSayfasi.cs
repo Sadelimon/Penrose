@@ -10,7 +10,7 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Sayfalar;
 
 /// <summary>Takip ettiğin diziler; İzleniyor / İzlenecek / Bitti / Bırakıldı sekmeleri, ilerleme kartları.</summary>
-public sealed class TakipSayfasi : SayfaTemeli
+public sealed partial class TakipSayfasi : SayfaTemeli
 {
     private static readonly IzlemeDurumu[] Sekmeler = [IzlemeDurumu.Izleniyor, IzlemeDurumu.Izlenecek, IzlemeDurumu.Bitti, IzlemeDurumu.Birakildi];
 
@@ -20,33 +20,23 @@ public sealed class TakipSayfasi : SayfaTemeli
     private readonly UygulamaDurumu _durum;
     private readonly Navigasyon _nav;
     private readonly GorselYukleyici _gorseller;
-    private readonly TabPane _sekmeler = new() { Dock = DockStyle.Fill };
     private readonly Dictionary<IzlemeDurumu, (TabNavigationPage Sayfa, FlowLayoutPanel Akis, BosDurum Bos)> _alanlar = [];
     private Dictionary<int, DiziTakip> _diziler = [];
 
     public TakipSayfasi(ITmdbService tmdb, TakipServisi takip, TakipIslemleri islemler, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
     {
         _tmdb = tmdb; _takip = takip; _islemler = islemler; _durum = durum; _nav = nav; _gorseller = gorseller;
-        _sekmeler.AppearanceButton.Normal.Font = PenroseTheme.Kalin(11f);
-        _sekmeler.AppearanceButton.Normal.Options.UseFont = true;
-        _sekmeler.AppearanceButton.Pressed.Font = PenroseTheme.Kalin(11f);
-        _sekmeler.AppearanceButton.Pressed.ForeColor = PenroseTheme.Altin;
-        _sekmeler.AppearanceButton.Pressed.Options.UseFont = _sekmeler.AppearanceButton.Pressed.Options.UseForeColor = true;
-        foreach (var d in Sekmeler)
+        InitializeComponent();
+        _alanlar[IzlemeDurumu.Izleniyor] = (_izleniyorSayfa, _izleniyorAkis, _izleniyorBos);
+        _alanlar[IzlemeDurumu.Izlenecek] = (_izlenecekSayfa, _izlenecekAkis, _izlenecekBos);
+        _alanlar[IzlemeDurumu.Bitti] = (_bittiSayfa, _bittiAkis, _bittiBos);
+        _alanlar[IzlemeDurumu.Birakildi] = (_birakildiSayfa, _birakildiAkis, _birakildiBos);
+        foreach (var (_, akis, bos) in _alanlar.Values)
         {
-            var sayfa = new TabNavigationPage { Caption = d.Turkce() };
-            var kaydirma = new XtraScrollableControl { Dock = DockStyle.Fill, Padding = new Padding(0, 16, 0, 0) };
-            var akis = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.Transparent };
-            var bos = new BosDurum { Dock = DockStyle.Top };
-            kaydirma.Controls.Add(akis);
-            kaydirma.Controls.Add(bos);
+            bos.Gizle();
+            var kaydirma = akis.Parent!;
             kaydirma.Resize += (_, _) => akis.MaximumSize = new Size(kaydirma.ClientSize.Width - 4, 0);
-            sayfa.Controls.Add(kaydirma);
-            _sekmeler.Pages.Add(sayfa);
-            _alanlar[d] = (sayfa, akis, bos);
         }
-        _sekmeler.SelectedPage = _alanlar[IzlemeDurumu.Izleniyor].Sayfa;
-        Controls.Add(_sekmeler);
     }
 
     public override string Baslik => "Takip Ettiklerim";

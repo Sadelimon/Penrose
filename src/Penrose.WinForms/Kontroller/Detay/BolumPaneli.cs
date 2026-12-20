@@ -11,8 +11,8 @@ public sealed class BolumPaneli : Control
 {
     public const int Genislik = 330;
     private static readonly System.Globalization.CultureInfo Tr = new("tr-TR");
-    private readonly ITmdbService _tmdb;
-    private readonly GorselYukleyici _gorseller;
+    private ITmdbService _tmdb = null!;
+    private GorselYukleyici _gorseller = null!;
     private readonly SimpleButton _izle = new() { Size = new Size(146, 36) };
     private readonly SimpleButton _burayaKadar = new() { Text = "Buraya kadar", Size = new Size(146, 36) };
     private Bolum? _bolum;
@@ -23,10 +23,15 @@ public sealed class BolumPaneli : Control
     public event Action<Bolum, bool>? IzleTiklandi;
     public event Action<Bolum>? BurayaKadarTiklandi;
 
-    public BolumPaneli(ITmdbService tmdb, GorselYukleyici gorseller)
+    /// <summary>Servisleri bağlar. Yapıcı parametresizdir; tasarımcı kontrolü böyle oluşturabilir.</summary>
+    public void Bagla(ITmdbService tmdb, GorselYukleyici gorseller)
     {
         _tmdb = tmdb;
         _gorseller = gorseller;
+    }
+
+    public BolumPaneli()
+    {
         Width = Genislik;
         Height = 420;
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
@@ -68,6 +73,7 @@ public sealed class BolumPaneli : Control
     {
         var g = e.Graphics;
         Cizim.Kaliteli(g);
+        if (Cizim.TasarimYazisi(this, g)) return;
         g.Clear(PenroseTheme.Zemin);
         using var yol = Cizim.Yuvarlak(new RectangleF(0.5f, 0.5f, Width - 1, Height - 1), 12);
         using (var b = new SolidBrush(PenroseTheme.Zemin2)) g.FillPath(b, yol);

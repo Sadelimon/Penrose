@@ -9,8 +9,8 @@ namespace Penrose.WinForms.Kontroller;
 /// <summary>Satır kaydırmalı poster ızgarası; isteğe bağlı "Daha fazla" düğmesi.</summary>
 public sealed class PosterIzgarasi : XtraScrollableControl
 {
-    private readonly ITmdbService _tmdb;
-    private readonly GorselYukleyici _gorseller;
+    private ITmdbService _tmdb = null!;
+    private GorselYukleyici _gorseller = null!;
     private readonly FlowLayoutPanel _akis = new() { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, BackColor = Color.Transparent, Padding = new Padding(0, 4, 0, 0) };
     private readonly SimpleButton _dahaFazla = new() { Text = "Daha fazla göster", Width = 220, Height = 38, Visible = false };
     private readonly PanelControl _alt = new() { Dock = DockStyle.Top, Height = 60, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
@@ -21,10 +21,15 @@ public sealed class PosterIzgarasi : XtraScrollableControl
     public bool DahaFazlaVar { set => _dahaFazla.Visible = value; }
     public int Adet => _akis.Controls.Count;
 
-    public PosterIzgarasi(ITmdbService tmdb, GorselYukleyici gorseller)
+    /// <summary>Servisleri bağlar. Yapıcı parametresizdir; tasarımcı kontrolü böyle oluşturabilir.</summary>
+    public void Bagla(ITmdbService tmdb, GorselYukleyici gorseller)
     {
         _tmdb = tmdb;
         _gorseller = gorseller;
+    }
+
+    public PosterIzgarasi()
+    {
         PenroseTheme.Dugme(_dahaFazla, birincil: false);
         _dahaFazla.Click += (_, _) => DahaFazla?.Invoke();
         _alt.Controls.Add(_dahaFazla);
@@ -32,6 +37,12 @@ public sealed class PosterIzgarasi : XtraScrollableControl
         Controls.Add(_alt);
         Controls.Add(_akis);
         Resize += (_, _) => _akis.MaximumSize = new Size(ClientSize.Width - 4, 0);
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+        Cizim.TasarimYazisi(this, e.Graphics);
     }
 
     public void Doldur(IEnumerable<(Yapim Yapim, string? Rozet, string? Alt)> ogeler, bool ekle = false)

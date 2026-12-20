@@ -29,9 +29,16 @@ public static class PenroseTheme
     public static Font Kalin(float boyut = 10f) => new(AileKalin, boyut);
     public static Font Baslik(float boyut = 20f) => new(AileKalin, boyut, FontStyle.Bold);
 
-    /// <summary>WXI "Darkness" paletini Penrose yeşili ve altın vurguya çevirir. Herhangi bir form açılmadan çağrılmalı.</summary>
+    private static bool _uygulandi;
+
+    /// <summary>
+    /// WXI "Darkness" paletini Penrose yeşili ve altın vurguya çevirir. Herhangi bir form açılmadan çağrılmalı.
+    /// Taban form ve sayfalar da çağırır; böylece Visual Studio tasarımcısı aynı renklerle açılır.
+    /// </summary>
     public static void Uygula()
     {
+        if (_uygulandi) return;
+        _uygulandi = true;
         WindowsFormsSettings.DefaultFont = Govde(10f);
         WindowsFormsSettings.ScrollUIMode = ScrollUIMode.Fluent;
         UserLookAndFeel.Default.SetSkinStyle("WXI", "Darkness");

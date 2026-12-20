@@ -9,16 +9,27 @@ namespace Penrose.WinForms.Kontroller.Detay;
 /// <summary>Yuvarlak profil fotoğraflı, yatay kayan oyuncu sırası.</summary>
 public sealed class OyuncuSirasi : XtraScrollableControl
 {
-    private readonly ITmdbService _tmdb;
-    private readonly GorselYukleyici _gorseller;
+    private ITmdbService _tmdb = null!;
+    private GorselYukleyici _gorseller = null!;
     private readonly FlowLayoutPanel _akis = new() { WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.Transparent };
 
-    public OyuncuSirasi(ITmdbService tmdb, GorselYukleyici gorseller)
+    /// <summary>Servisleri bağlar. Yapıcı parametresizdir; tasarımcı kontrolü böyle oluşturabilir.</summary>
+    public void Bagla(ITmdbService tmdb, GorselYukleyici gorseller)
     {
         _tmdb = tmdb;
         _gorseller = gorseller;
+    }
+
+    public OyuncuSirasi()
+    {
         Height = 196;
         Controls.Add(_akis);
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+        Cizim.TasarimYazisi(this, e.Graphics);
     }
 
     public void Doldur(IEnumerable<Oyuncu> oyuncular)

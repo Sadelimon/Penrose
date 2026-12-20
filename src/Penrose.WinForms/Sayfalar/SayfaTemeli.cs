@@ -1,23 +1,31 @@
+using System.ComponentModel;
 using DevExpress.XtraEditors;
 using Penrose.WinForms.Altyapi;
 using Penrose.WinForms.Tema;
 
 namespace Penrose.WinForms.Sayfalar;
 
-/// <summary>Sayfaların ortak tabanı: koyu zemin, iç boşluk ve yükleniyor göstergesi.</summary>
-public abstract class SayfaTemeli : XtraUserControl, ISayfa
+/// <summary>
+/// Sayfaların ortak tabanı: koyu zemin, iç boşluk ve yükleniyor göstergesi.
+/// Soyut değildir: Visual Studio tasarımcısı bir sayfayı açarken taban sınıfın örneğini oluşturur.
+/// </summary>
+public class SayfaTemeli : XtraUserControl, ISayfa
 {
     private IDisposable? _yukleniyor;
 
-    protected SayfaTemeli()
+    public SayfaTemeli()
     {
+        PenroseTheme.Uygula();
+        AutoScaleMode = AutoScaleMode.None;
         Appearance.BackColor = PenroseTheme.Zemin;
         Appearance.Options.UseBackColor = true;
         Padding = new Padding(28, 18, 28, 12);
     }
 
-    public abstract string Baslik { get; }
-    public abstract Task YukleAsync(object? parametre);
+    [Browsable(false)]
+    public virtual string Baslik => "";
+
+    public virtual Task YukleAsync(object? parametre) => Task.CompletedTask;
 
     /// <summary>Sayfanın üstünde DevExpress overlay "yükleniyor" göstergesi.</summary>
     protected void Yukleniyor(bool acik)
@@ -31,21 +39,4 @@ public abstract class SayfaTemeli : XtraUserControl, ISayfa
             _yukleniyor = null;
         }
     }
-
-    protected static LabelControl SayfaBasligi(string metin, string? alt = null)
-    {
-        var l = PenroseTheme.Etiket(metin, PenroseTheme.Baslik(22f), PenroseTheme.Metin);
-        l.Dock = DockStyle.Top;
-        l.AutoSizeMode = LabelAutoSizeMode.None;
-        l.Height = 46;
-        return l;
-    }
 }
-
-/// <summary>Henüz doldurulmamış sayfalar için geçici sayfa.</summary>
-public abstract class YerTutucuSayfa : SayfaTemeli
-{
-    protected YerTutucuSayfa() => Controls.Add(SayfaBasligi(GetType().Name));
-    public override Task YukleAsync(object? parametre) => Task.CompletedTask;
-}
-

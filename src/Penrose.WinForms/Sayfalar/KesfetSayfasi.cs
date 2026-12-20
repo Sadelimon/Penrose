@@ -9,19 +9,10 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Sayfalar;
 
 /// <summary>Arama ve filtreli keşif: metin, tip, tür, yıl; 400 ms gecikmeli arama, sayfalama.</summary>
-public sealed class KesfetSayfasi : SayfaTemeli
+public sealed partial class KesfetSayfasi : SayfaTemeli
 {
     private readonly ITmdbService _tmdb;
     private readonly UygulamaDurumu _durum;
-    private readonly TextEdit _sorgu = new() { Width = 300 };
-    private readonly RadioGroup _tip = new() { Width = 250, Height = 38 };
-    private readonly CheckedComboBoxEdit _turler = new() { Width = 230 };
-    private readonly SpinEdit _yil = new() { Width = 110 };
-    private readonly SimpleButton _temizle = new() { Text = "Temizle", Width = 90, Height = 38 };
-    private readonly LabelControl _ozet;
-    private readonly PosterIzgarasi _izgara;
-    private readonly BosDurum _bos = new() { Dock = DockStyle.Top };
-    private readonly System.Windows.Forms.Timer _gecikme = new() { Interval = 400 };
     private int _sayfa = 1;
     private int _istekNo;
 
@@ -30,50 +21,13 @@ public sealed class KesfetSayfasi : SayfaTemeli
         _tmdb = tmdb;
         _durum = durum;
 
-        PenroseTheme.Kutu(_sorgu, "Başlık ara…");
-        _tip.Properties.Items.AddRange([new RadioGroupItem(null, "Hepsi"), new RadioGroupItem(MedyaTipi.Film, "Film"), new RadioGroupItem(MedyaTipi.Dizi, "Dizi")]);
-        _tip.Properties.Columns = 3;
-        _tip.Properties.Appearance.Font = PenroseTheme.Govde(10.5f);
-        _tip.Properties.Appearance.Options.UseFont = true;
+        InitializeComponent();
+        _bos.Gizle();
         _tip.SelectedIndex = 0;
-        _tip.BorderStyle = BorderStyles.NoBorder;
-        _turler.Properties.NullText = "Tüm türler";
-        _turler.Properties.NullValuePrompt = "Tüm türler";
-        _turler.Properties.NullValuePromptShowForEmptyValue = true;
-        _turler.Properties.SeparatorChar = ',';
-        _turler.Properties.AutoHeight = false;
-        _turler.Height = 38;
-        _turler.Properties.Appearance.Font = PenroseTheme.Govde(10.5f);
-        _turler.Properties.Appearance.Options.UseFont = true;
-        _yil.Properties.IsFloatValue = false;
-        _yil.Properties.MinValue = 1900;
         _yil.Properties.MaxValue = DateTime.Now.Year + 2;
-        _yil.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.True;
-        _yil.Properties.NullValuePrompt = "Yıl";
-        _yil.Properties.AutoHeight = false;
-        _yil.Height = 38;
-        _yil.EditValue = null;
-        _yil.Properties.Appearance.Font = PenroseTheme.Govde(10.5f);
-        _yil.Properties.Appearance.Options.UseFont = true;
-        PenroseTheme.Dugme(_temizle, birincil: false);
-
-        var cubuk = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 50, WrapContents = false, BackColor = Color.Transparent };
-        foreach (Control c in new Control[] { _sorgu, _tip, _turler, _yil, _temizle }) c.Margin = new Padding(0, 0, 12, 0);
-        cubuk.Controls.AddRange([_sorgu, _tip, _turler, _yil, _temizle]);
-
-        _ozet = PenroseTheme.Etiket("", PenroseTheme.Kalin(13f), PenroseTheme.Metin);
-        _ozet.AutoSizeMode = LabelAutoSizeMode.None;
-        _ozet.Dock = DockStyle.Top;
-        _ozet.Height = 40;
-
-        _izgara = new PosterIzgarasi(tmdb, gorseller) { Dock = DockStyle.Fill };
+        _izgara.Bagla(tmdb, gorseller);
         _izgara.Secildi += y => _ = nav.DetayaGitAsync(y);
         _izgara.DahaFazla += () => _ = AraAsync(ekle: true);
-
-        Controls.Add(_izgara);
-        Controls.Add(_bos);
-        Controls.Add(_ozet);
-        Controls.Add(cubuk);
 
         _gecikme.Tick += (_, _) => { _gecikme.Stop(); _ = AraAsync(ekle: false); };
         void Degisti(object? s, EventArgs e) { _gecikme.Stop(); _gecikme.Start(); }
@@ -172,11 +126,5 @@ public sealed class KesfetSayfasi : SayfaTemeli
         {
             if (!ekle) Yukleniyor(false);
         }
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing) _gecikme.Dispose();
-        base.Dispose(disposing);
     }
 }

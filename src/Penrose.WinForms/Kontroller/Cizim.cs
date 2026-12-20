@@ -1,5 +1,6 @@
 using System.Drawing.Drawing2D;
 using DevExpress.Utils.Svg;
+using Penrose.WinForms.Tema;
 
 namespace Penrose.WinForms.Kontroller;
 
@@ -31,6 +32,23 @@ public static class Cizim
     {
         var bmp = SvgBitmap.Create(svg);
         return bmp.Render(null, boyut / (float)Math.Max(1, svg.Width));
+    }
+
+    /// <summary>
+    /// Visual Studio tasarımcısında, içeriği çalışırken gelen kontrollerin yerini kesikli çerçeve ve adıyla gösterir.
+    /// Uygulama çalışırken hiçbir şey çizmez ve false döner.
+    /// </summary>
+    public static bool TasarimYazisi(Control k, Graphics g)
+    {
+        if (k.Site?.DesignMode != true) return false;
+        var alan = k.ClientRectangle;
+        using var kalem = new Pen(PenroseTheme.Cizgi) { DashStyle = DashStyle.Dash };
+        g.DrawRectangle(kalem, 0, 0, alan.Width - 1, alan.Height - 1);
+        using var yazi = PenroseTheme.Govde(11f);
+        using var firca = new SolidBrush(PenroseTheme.Ikincil);
+        using var orta = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+        g.DrawString(k.GetType().Name, yazi, firca, alan, orta);
+        return true;
     }
 
     /// <summary>Görseli hedef alana "cover" kipinde (kırparak, oranı koruyarak) çizer.</summary>

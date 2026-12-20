@@ -10,7 +10,7 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Sayfalar;
 
 /// <summary>Film/dizi detayı: başlık, eylemler (durum, favori, puan), özet, bölüm ızgarası, oyuncular, benzerler.</summary>
-public sealed class DetaySayfasi : SayfaTemeli
+public sealed partial class DetaySayfasi : SayfaTemeli
 {
     private sealed record Secenek(string Metin, IzlemeDurumu? Durum)
     {
@@ -22,23 +22,6 @@ public sealed class DetaySayfasi : SayfaTemeli
     private readonly UygulamaDurumu _durum;
     private readonly Navigasyon _nav;
 
-    private readonly XtraScrollableControl _kaydirma = new() { Dock = DockStyle.Fill };
-    private readonly TableLayoutPanel _yigin = new() { ColumnCount = 1, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.Transparent };
-    private readonly DetayBasligi _baslik;
-    private readonly ComboBoxEdit _durumKutusu = new() { Width = 210 };
-    private readonly CheckButton _favori = new() { Size = new Size(110, 36), Text = "Favori" };
-    private readonly RatingControl _puan = new() { Width = 230, Height = 30 };
-    private readonly LabelControl _puanEtiket;
-    private readonly LabelControl _ozet;
-    private readonly LabelControl _ilerlemeEtiket, _bolumlerBaslik;
-    private readonly IlerlemeCubugu _ilerlemeCubugu = new() { Height = 8 };
-    private readonly Panel _bolumAlani = new() { BackColor = PenroseTheme.Zemin };
-    private readonly BolumIzgarasi _izgara = new();
-    private readonly BolumPaneli _bolumPaneli;
-    private readonly LabelControl _oyuncuBaslik;
-    private readonly OyuncuSirasi _oyuncular;
-    private readonly PosterSirasi _benzerler;
-
     private Yapim? _yapim;
     private Dizi? _dizi;
     private HashSet<BolumAnahtari> _izlenenler = [];
@@ -48,58 +31,19 @@ public sealed class DetaySayfasi : SayfaTemeli
     public DetaySayfasi(ITmdbService tmdb, IUserDataService veri, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
     {
         _tmdb = tmdb; _veri = veri; _durum = durum; _nav = nav;
-        Padding = new Padding(28, 4, 12, 12);
+        InitializeComponent();
+        _baslik.Bagla(tmdb, gorseller);
+        _bolumPaneli.Bagla(tmdb, gorseller);
+        _oyuncular.Bagla(tmdb, gorseller);
+        _benzerler.Bagla(tmdb, gorseller);
 
-        _baslik = new DetayBasligi(tmdb, gorseller) { Margin = new Padding(0) };
-        _durumKutusu.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-        _durumKutusu.Properties.NullText = "+ Listeye ekle";
-        _durumKutusu.Properties.AutoHeight = false;
-        _durumKutusu.Height = 36;
-        _durumKutusu.Properties.Appearance.Font = PenroseTheme.Kalin(10.5f);
-        _durumKutusu.Properties.Appearance.Options.UseFont = true;
-        _favori.ImageOptions.Image = Cizim.SvgResim(Ikonlar.Kalp, 18);
-        _favori.Font = PenroseTheme.Kalin(10f);
-        _favori.AppearancePressed.BackColor = PenroseTheme.Yuzey;
-        _favori.AppearancePressed.ForeColor = PenroseTheme.Altin;
-        _favori.AppearancePressed.Options.UseBackColor = _favori.AppearancePressed.Options.UseForeColor = true;
-        _puan.Properties.ItemCount = 10;
-        _puan.Properties.FillPrecision = DevExpress.XtraEditors.RatingItemFillPrecision.Full;
-        _puan.Properties.CheckedGlyph = null;
-        _puan.Properties.Appearance.BackColor = PenroseTheme.Zemin;
-        _puan.Properties.Appearance.Options.UseBackColor = true;
-        _puan.Properties.AllowHtmlDraw = DevExpress.Utils.DefaultBoolean.False;
-        _puanEtiket = PenroseTheme.Etiket("Puanın", PenroseTheme.Govde(9.5f), PenroseTheme.Ikincil);
-        _baslik.Controls.AddRange([_durumKutusu, _favori, _puanEtiket, _puan]);
-        _baslik.Resize += (_, _) => EylemleriYerlestir();
-
-        _ozet = PenroseTheme.Etiket("", PenroseTheme.Govde(11f), PenroseTheme.Metin);
-        _ozet.AutoSizeMode = LabelAutoSizeMode.Vertical;
-        _ozet.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        _ozet.Margin = new Padding(2, 0, 0, 22);
-
-        _bolumlerBaslik = Bolum("Bölümler");
-        _ilerlemeEtiket = PenroseTheme.Etiket("", PenroseTheme.Govde(10f), PenroseTheme.Ikincil);
-        _ilerlemeEtiket.Margin = new Padding(2, 0, 0, 6);
-        _ilerlemeCubugu.Margin = new Padding(2, 0, 0, 16);
-        _bolumPaneli = new BolumPaneli(tmdb, gorseller);
-        _bolumAlani.Controls.Add(_izgara);
-        _bolumAlani.Controls.Add(_bolumPaneli);
-        _bolumAlani.Margin = new Padding(0, 0, 0, 24);
         _izgara.BolumSecildi += b => BolumPaneliniGuncelle(b);
         _izgara.IsaretlemeIstendi += (liste, izlendi) => IsaretleAsync(liste, izlendi);
         _bolumPaneli.IzleTiklandi += (b, izlendi) => _ = IsaretleAsync([b.Anahtar], izlendi);
         _bolumPaneli.BurayaKadarTiklandi += b => _ = IsaretleAsync(IlerlemeHesaplayici.BurayaKadar(_dizi!.Sezonlar, b.Anahtar, Bugun), true);
         _izgara.Resize += (_, _) => BolumAlaniniYerlestir();
-
-        _oyuncuBaslik = Bolum("Oyuncular");
-        _oyuncular = new OyuncuSirasi(tmdb, gorseller) { Margin = new Padding(0, 0, 0, 14) };
-        _benzerler = new PosterSirasi(tmdb, gorseller, "Benzer Yapımlar") { Margin = new Padding(0, 0, 0, 10) };
         _benzerler.Secildi += y => _ = _nav.DetayaGitAsync(y);
-
-        _yigin.Controls.AddRange([_baslik, _ozet, _bolumlerBaslik, _ilerlemeEtiket, _ilerlemeCubugu, _bolumAlani, _oyuncuBaslik, _oyuncular, _benzerler]);
-        _kaydirma.Controls.Add(_yigin);
         _kaydirma.Resize += (_, _) => Genislikleri();
-        Controls.Add(_kaydirma);
 
         _durumKutusu.SelectedIndexChanged += async (_, _) => { if (!_dolduruluyor) await DurumSecildiAsync(); };
         _favori.CheckedChanged += async (_, _) => { if (!_dolduruluyor) await KaydiDegistirAsync(k => k.Favori = _favori.Checked, varsayilan: IzlemeDurumu.Izlenecek); };
@@ -116,13 +60,6 @@ public sealed class DetaySayfasi : SayfaTemeli
     private Yapim? _yuklenen;   // yüklemesi süren yapım (yalnız başlık için)
 
     private static DateOnly Bugun => DateOnly.FromDateTime(DateTime.Now);
-
-    private static LabelControl Bolum(string metin)
-    {
-        var l = PenroseTheme.Etiket(metin, PenroseTheme.Kalin(14f), PenroseTheme.Metin);
-        l.Margin = new Padding(0, 4, 0, 10);
-        return l;
-    }
 
     private int IcGenislik => Math.Max(700, _kaydirma.ClientSize.Width - 20);
 
@@ -144,15 +81,6 @@ public sealed class DetaySayfasi : SayfaTemeli
         _izgara.Location = new Point(0, 0);
         _bolumPaneli.Location = new Point(_bolumAlani.Width - BolumPaneli.Genislik, 0);
         _bolumAlani.Height = Math.Max(_izgara.Height, _bolumPaneli.Height);
-    }
-
-    private void EylemleriYerlestir()
-    {
-        var a = _baslik.EylemAlani;
-        _durumKutusu.Location = new Point(a.X, a.Y + 8);
-        _favori.Location = new Point(_durumKutusu.Right + 10, a.Y + 8);
-        _puanEtiket.Location = new Point(a.X + 2, a.Y + 58);
-        _puan.Location = new Point(a.X - 4, a.Y + 78);
     }
 
     public override async Task YukleAsync(object? parametre)
@@ -299,30 +227,6 @@ public sealed class DetaySayfasi : SayfaTemeli
         {
             XtraMessageBox.Show(FindForm(), ex.Message, "Penrose", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
-        }
-    }
-
-    /// <summary>İnce, yuvarlak köşeli ilerleme çubuğu.</summary>
-    private sealed class IlerlemeCubugu : Control
-    {
-        private double _oran;
-
-        public IlerlemeCubugu() =>
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
-
-        public double Oran { get => _oran; set { _oran = Math.Clamp(value, 0, 1); Invalidate(); } }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics;
-            Cizim.Kaliteli(g);
-            g.Clear(PenroseTheme.Zemin);
-            using var arka = Cizim.Yuvarlak(new RectangleF(0, 0, Width - 1, Height - 1), (Height - 1) / 2f);
-            using (var b = new SolidBrush(PenroseTheme.Yuzey)) g.FillPath(b, arka);
-            if (_oran <= 0) return;
-            using var dolu = Cizim.Yuvarlak(new RectangleF(0, 0, Math.Max(Height, (float)(_oran * (Width - 1))), Height - 1), (Height - 1) / 2f);
-            using var n = new SolidBrush(PenroseTheme.Nane);
-            g.FillPath(n, dolu);
         }
     }
 }

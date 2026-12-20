@@ -10,23 +10,18 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Sayfalar;
 
 /// <summary>Önümüzdeki 60 günün bölüm ve vizyon takvimi (salt okunur SchedulerControl; Ay ve Ajanda görünümü).</summary>
-public sealed class TakvimSayfasi : SayfaTemeli
+public sealed partial class TakvimSayfasi : SayfaTemeli
 {
     private const int DiziEtiketi = 1, FilmEtiketi = 2;
     private readonly YeniBolumServisi _servis;
     private readonly UygulamaDurumu _durum;
     private readonly Navigasyon _nav;
-    private readonly SchedulerControl _takvim = new() { Dock = DockStyle.Fill };
-    private readonly SchedulerDataStorage _veri = new();
-    private readonly LabelControl _bilgi;
-    private readonly SimpleButton _ay = new() { Text = "Ay", Size = new Size(90, 34) };
-    private readonly SimpleButton _ajanda = new() { Text = "Ajanda", Size = new Size(90, 34) };
 
     public TakvimSayfasi(YeniBolumServisi servis, UygulamaDurumu durum, Navigasyon nav)
     {
         _servis = servis; _durum = durum; _nav = nav;
 
-        _takvim.DataStorage = _veri;
+        InitializeComponent();
         _veri.Appointments.Labels.Clear();
         var dizi = _veri.Appointments.Labels.CreateNewLabel(DiziEtiketi, "Dizi bölümü");
         dizi.SetColor(PenroseTheme.Nane);
@@ -35,17 +30,6 @@ public sealed class TakvimSayfasi : SayfaTemeli
         _veri.Appointments.Labels.Add(dizi);
         _veri.Appointments.Labels.Add(film);
 
-        _takvim.ActiveViewType = SchedulerViewType.Month;
-        _takvim.MonthView.WeekCount = 5;
-        _takvim.OptionsCustomization.AllowAppointmentCreate = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowAppointmentDelete = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowAppointmentDrag = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowAppointmentDragBetweenResources = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowAppointmentResize = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowAppointmentCopy = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowAppointmentEdit = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowInplaceEditor = UsedAppointmentType.None;
-        _takvim.OptionsCustomization.AllowDisplayAppointmentForm = AllowDisplayAppointmentForm.Never;
         _takvim.PopupMenuShowing += (_, e) => e.Menu.Items.Clear();
         _takvim.Start = DateTime.Today;
         _takvim.DoubleClick += (_, _) =>
@@ -54,21 +38,9 @@ public sealed class TakvimSayfasi : SayfaTemeli
         };
         _veri.Appointments.CustomFieldMappings.Add(new AppointmentCustomFieldMapping("Yapim", "Yapim"));
 
-        _bilgi = PenroseTheme.Etiket("", PenroseTheme.Govde(10.5f), PenroseTheme.Ikincil);
-        _bilgi.Location = new Point(2, 14);
-        PenroseTheme.Dugme(_ay, birincil: true);
-        PenroseTheme.Dugme(_ajanda, birincil: false);
+        _bilgi.Text = "";
         _ay.Click += (_, _) => GorunumSec(SchedulerViewType.Month);
         _ajanda.Click += (_, _) => GorunumSec(SchedulerViewType.Agenda);
-        var ust = new PanelControl { Dock = DockStyle.Top, Height = 52, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
-        ust.Controls.AddRange([_bilgi, _ay, _ajanda]);
-        ust.Resize += (_, _) =>
-        {
-            _ajanda.Location = new Point(ust.Width - _ajanda.Width - 4, 6);
-            _ay.Location = new Point(_ajanda.Left - _ay.Width - 8, 6);
-        };
-        Controls.Add(_takvim);
-        Controls.Add(ust);
     }
 
     public override string Baslik => "Takvim";

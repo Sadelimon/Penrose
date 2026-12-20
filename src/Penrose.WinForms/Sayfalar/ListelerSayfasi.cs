@@ -8,37 +8,26 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Sayfalar;
 
 /// <summary>İzlenecekler, Favoriler ve İzlenenler poster ızgaraları.</summary>
-public sealed class ListelerSayfasi : SayfaTemeli
+public sealed partial class ListelerSayfasi : SayfaTemeli
 {
     private readonly UygulamaDurumu _durum;
-    private readonly TabPane _sekmeler = new() { Dock = DockStyle.Fill };
     private readonly List<(TabNavigationPage Sayfa, string Ad, Func<KutuphaneKaydi, bool> Filtre, PosterIzgarasi Izgara, BosDurum Bos, string BosMesaj)> _listeler = [];
 
     public ListelerSayfasi(ITmdbService tmdb, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
     {
         _durum = durum;
-        _sekmeler.AppearanceButton.Normal.Font = PenroseTheme.Kalin(11f);
-        _sekmeler.AppearanceButton.Normal.Options.UseFont = true;
-        _sekmeler.AppearanceButton.Pressed.Font = PenroseTheme.Kalin(11f);
-        _sekmeler.AppearanceButton.Pressed.ForeColor = PenroseTheme.Altin;
-        _sekmeler.AppearanceButton.Pressed.Options.UseFont = _sekmeler.AppearanceButton.Pressed.Options.UseForeColor = true;
+        InitializeComponent();
 
-        void Ekle(string ad, Func<KutuphaneKaydi, bool> filtre, string bosMesaj)
+        void Ekle(TabNavigationPage sayfa, PosterIzgarasi izgara, BosDurum bos, string ad, Func<KutuphaneKaydi, bool> filtre, string bosMesaj)
         {
-            var sayfa = new TabNavigationPage { Caption = ad, Padding = new Padding(0, 16, 0, 0) };
-            var izgara = new PosterIzgarasi(tmdb, gorseller) { Dock = DockStyle.Fill };
+            izgara.Bagla(tmdb, gorseller);
             izgara.Secildi += y => _ = nav.DetayaGitAsync(y);
-            var bos = new BosDurum { Dock = DockStyle.Top };
-            sayfa.Controls.Add(izgara);
-            sayfa.Controls.Add(bos);
-            _sekmeler.Pages.Add(sayfa);
             _listeler.Add((sayfa, ad, filtre, izgara, bos, bosMesaj));
         }
 
-        Ekle("İzlenecekler", k => k.Durum == IzlemeDurumu.Izlenecek, "İzleme listen boş. Beğendiğin bir yapımda \"+ Listeye ekle\"yi kullan.");
-        Ekle("Favoriler", k => k.Favori, "Henüz favorin yok. Detay sayfasındaki kalp düğmesiyle ekleyebilirsin.");
-        Ekle("İzlenenler", k => k.Durum is IzlemeDurumu.Izlendi or IzlemeDurumu.Bitti, "İzlediğin film ya da bitirdiğin dizi yok.");
-        Controls.Add(_sekmeler);
+        Ekle(_izleneceklerSayfa, _izleneceklerIzgara, _izleneceklerBos, "İzlenecekler", k => k.Durum == IzlemeDurumu.Izlenecek, "İzleme listen boş. Beğendiğin bir yapımda \"+ Listeye ekle\"yi kullan.");
+        Ekle(_favorilerSayfa, _favorilerIzgara, _favorilerBos, "Favoriler", k => k.Favori, "Henüz favorin yok. Detay sayfasındaki kalp düğmesiyle ekleyebilirsin.");
+        Ekle(_izlenenlerSayfa, _izlenenlerIzgara, _izlenenlerBos, "İzlenenler", k => k.Durum is IzlemeDurumu.Izlendi or IzlemeDurumu.Bitti, "İzlediğin film ya da bitirdiğin dizi yok.");
     }
 
     public override string Baslik => "Listelerim";

@@ -7,26 +7,28 @@ using Penrose.WinForms.Tema;
 namespace Penrose.WinForms.Kontroller.Detay;
 
 /// <summary>Detay sayfasının üst bölümü: arka plan, poster, başlık, bilgi satırı ve platform logoları.</summary>
-public sealed class DetayBasligi : Control
+public sealed class DetayBasligi : Panel
 {
     public const int Yukseklik = 340, PosterX = 0, PosterGenislik = 190;
-    private readonly ITmdbService _tmdb;
-    private readonly GorselYukleyici _gorseller;
+    private ITmdbService _tmdb = null!;
+    private GorselYukleyici _gorseller = null!;
     private YapimDetay? _detay;
     private Image? _arkaPlan, _poster;
     private readonly List<(Platform Platform, Image? Logo)> _platformlar = [];
     private int _surum;
 
-    public DetayBasligi(ITmdbService tmdb, GorselYukleyici gorseller)
+    /// <summary>Servisleri bağlar. Yapıcı parametresizdir; tasarımcı kontrolü böyle oluşturabilir.</summary>
+    public void Bagla(ITmdbService tmdb, GorselYukleyici gorseller)
     {
         _tmdb = tmdb;
         _gorseller = gorseller;
+    }
+
+    public DetayBasligi()
+    {
         Height = Yukseklik;
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
     }
-
-    /// <summary>Eylem kontrollerinin yerleşeceği sağ alt alan.</summary>
-    public Rectangle EylemAlani => new(Width - 330, Yukseklik - 150, 330, 130);
 
     public async Task DoldurAsync(YapimDetay detay)
     {
@@ -53,6 +55,7 @@ public sealed class DetayBasligi : Control
     {
         var g = e.Graphics;
         Cizim.Kaliteli(g);
+        if (Cizim.TasarimYazisi(this, g)) return;
         g.Clear(PenroseTheme.Zemin);
         if (_detay is null) return;
         var y = _detay.Yapim;

@@ -155,6 +155,7 @@ public sealed class BolumIzgarasi : Control
     {
         var g = e.Graphics;
         Cizim.Kaliteli(g);
+        if (Cizim.TasarimYazisi(this, g)) return;
         g.Clear(PenroseTheme.Zemin);
         using var etiketF = PenroseTheme.Kalin(9.5f);
         using var etiketB = new SolidBrush(PenroseTheme.Ikincil);

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing.Drawing2D;
 using DevExpress.XtraEditors;
 using Penrose.Core.Models;
@@ -11,8 +12,8 @@ namespace Penrose.WinForms.Kontroller;
 public sealed class VitrinKontrolu : Control
 {
     private const int GecisMs = 7000;
-    private readonly ITmdbService _tmdb;
-    private readonly GorselYukleyici _gorseller;
+    private ITmdbService _tmdb = null!;
+    private GorselYukleyici _gorseller = null!;
     private readonly System.Windows.Forms.Timer _zamanlayici = new() { Interval = GecisMs };
     private readonly SimpleButton _detay = new() { Text = "Detaya git", Size = new Size(130, 38) };
     private readonly SimpleButton _takip = new() { Text = "+ Takibe al", Size = new Size(130, 38) };
@@ -24,12 +25,18 @@ public sealed class VitrinKontrolu : Control
     public event Action<Yapim>? TakibeAl;
 
     /// <summary>Takibe al düğmesinin metnini belirlemek için (kütüphanede mi?).</summary>
+    [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Func<Yapim, bool>? ListedeMi { get; set; }
 
-    public VitrinKontrolu(ITmdbService tmdb, GorselYukleyici gorseller)
+    /// <summary>Servisleri bağlar. Yapıcı parametresizdir; tasarımcı kontrolü böyle oluşturabilir.</summary>
+    public void Bagla(ITmdbService tmdb, GorselYukleyici gorseller)
     {
         _tmdb = tmdb;
         _gorseller = gorseller;
+    }
+
+    public VitrinKontrolu()
+    {
         Height = 300;
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
         PenroseTheme.Dugme(_detay, birincil: true);
@@ -117,7 +124,7 @@ public sealed class VitrinKontrolu : Control
         g.SetClip(yol);
         using (var b = new LinearGradientBrush(alan, PenroseTheme.Phthalo, PenroseTheme.Zemin2, 0f)) g.FillRectangle(b, alan);
 
-        if (Simdiki is not { } y) { g.ResetClip(); return; }
+        if (Simdiki is not { } y) { g.ResetClip(); Cizim.TasarimYazisi(this, g); return; }
         if (_resimler.GetValueOrDefault(_sira) is { } resim)
         {
             var sag = new RectangleF(Width * 0.3f, 0, Width * 0.7f, Height);
