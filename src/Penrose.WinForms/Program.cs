@@ -18,6 +18,7 @@ internal static class Program
         ApplicationConfiguration.Initialize();
         HataYakalayicilariniKur();
         PenroseTheme.Uygula();
+        TurkceMetinler.Uygula();
 
         PenroseAyarlari ayar;
         try
