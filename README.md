@@ -303,7 +303,7 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 # 5. DOĞRULAMA VE GEÇERLEME
 
 ## 5.1. Birim Testleri (xUnit)
-`dotnet test Penrose.slnx --filter "Kategori!=Canli"` → **106 test, hepsi başarılı.** Canlı TMDB testleri (`Kategori=Canli`, 2 test) ağ gerektirir.
+`dotnet test Penrose.slnx --filter "Kategori!=Canli"` → **111 test, hepsi başarılı.** Canlı TMDB testleri (`Kategori=Canli`, 2 test) ağ gerektirir.
 
 | Test sınıfı | Ne doğrulanıyor |
 |---|---|
@@ -328,7 +328,8 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 | 4 | Üst kutuda "dark" ara | Keşfet'te karışık film/dizi sonuçları | ✅ |
 | 5 | Bir dizinin detayını aç | Başlık, platform, ızgara, bölüm paneli, oyuncular, benzerler | ✅ |
 | 6 | Takip / Listeler / Senin İçin / Takvim / Profil | Her sayfa veriyle dolar, boşsa yönlendirici mesaj | ✅ (demo) |
-| 7 | Kayıt → giriş → bölüm işaretle → çıkış → yeniden aç | Veriler Firebase'de kalıcı, "Beni hatırla" ile doğrudan giriş | ⏳ Firebase veritabanı yeniden etkinleştirilince |
+| 7 | Kayıt → giriş → bölüm işaretle → çıkış → yeniden aç | Veriler Firebase'de kalıcı, "Beni hatırla" ile doğrudan giriş | ✅ (gerçek Firebase, servis katmanından) |
+| 8 | Başka bir kullanıcının verisini okumayı/yazmayı dene | Firebase kuralları reddeder (401) | ✅ |
 
 ## 5.3. Ekran Görüntüleri
 | | |
@@ -343,10 +344,9 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 # 6. SONUÇ
 
 ## 6.1. Genel Değerlendirme
-Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üzerine bölüm düzeyinde takip, gerekçeli öneri, yeni bölüm bildirimi, takvim ve istatistik ekliyor. Arayüz tamamen DevExpress WinForms'a taşındı. İş kuralları arayüzden ayrıldı ve 106 birim testiyle güvence altına alındı.
+Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üzerine bölüm düzeyinde takip, gerekçeli öneri, yeni bölüm bildirimi, takvim ve istatistik ekliyor. Arayüz tamamen DevExpress WinForms'a taşındı. İş kuralları arayüzden ayrıldı ve 111 birim testiyle güvence altına alındı.
 
 ## 6.2. Kısıtlar ve Eksiklikler
-- Firebase Realtime Database proje konsolundan devre dışı bırakılmış durumda (HTTP 423). Etkinleştirilene kadar kalıcı kayıt yapılamaz. Uygulama bunu Türkçe mesajla bildirir, keşif ve detay sayfaları çalışmaya devam eder.
 - DevExpress lisansı deneme sürümünde. Açılışta DevExpress tanıtım penceresi ve derlemede `DX1000` uyarısı çıkar.
 - Bildirimler uygulama açıkken çalışır (arka plan servisi yok).
 - Logo geçici; son hali tasarım aşamasında.
