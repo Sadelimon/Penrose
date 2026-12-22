@@ -95,41 +95,11 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
         _ekleniyor = ekle;
         var no = ++_istekNo;
         var sayfa = ekle ? _sayfa + 1 : 1;
-        var sorgu = _sorgu.Text.Trim();
-        var tip = SeciliTip;
-        var turler = SeciliTurler;
-        var yil = SeciliYil;
 
         if (!ekle) Yukleniyor(true);
         try
         {
-            IReadOnlyList<Yapim> sonuc;
-            bool dahaFazla;
-            string baslik;
-            if (sorgu.Length > 0)
-            {
-                var ham = await _tmdb.AraAsync(sorgu, sayfa);
-                dahaFazla = ham.Count >= 18;
-                sonuc = ham.Where(y => (tip is null || y.Tip == tip)
-                                       && (turler.Count == 0 || turler.All(t => y.TurIdleri.Contains(t)))
-                                       && (yil is null || y.Tarih?.Year == yil)).ToList();
-                baslik = $"“{sorgu}” için sonuçlar";
-            }
-            else if (tip is null && turler.Count == 0 && yil is null)
-            {
-                sonuc = await _tmdb.TrendlerAsync(null);
-                dahaFazla = false;
-                baslik = "Bu hafta trend olanlar";
-            }
-            else
-            {
-                var tipler = tip is { } t ? [t] : new[] { MedyaTipi.Film, MedyaTipi.Dizi };
-                var parcalar = await Task.WhenAll(tipler.Select(t => _tmdb.KesfetAsync(t, turler, yil, sayfa)));
-                sonuc = parcalar.SelectMany(p => p).OrderByDescending(y => y.Populerlik).ToList();
-                dahaFazla = parcalar.Any(p => p.Count >= 20);
-                baslik = "Filtreye uyan yapımlar";
-            }
-
+            var (sonuc, dahaFazla, baslik) = await SonuclariGetirAsync(_sorgu.Text.Trim(), sayfa);
             if (no != _istekNo) return;   // daha yeni bir arama başladı
             _sayfa = sayfa;
             _izgara.Doldur(sonuc, ekle);
@@ -148,5 +118,29 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
             if (!ekle) Yukleniyor(false);
             if (no == _istekNo) _ekleniyor = false;
         }
+    }
+
+    /// <summary>Metin varsa arama, süzgeç varsa keşif, ikisi de yoksa haftanın trendleri.</summary>
+    private async Task<(IReadOnlyList<Yapim> Sonuc, bool DahaFazla, string Baslik)> SonuclariGetirAsync(string sorgu, int sayfa)
+    {
+        var tip = SeciliTip;
+        var turler = SeciliTurler;
+        var yil = SeciliYil;
+        if (sorgu.Length > 0)
+        {
+            var ham = await _tmdb.AraAsync(sorgu, sayfa);
+            var uyan = ham.Where(y => (tip is null || y.Tip == tip)
+                                      && (turler.Count == 0 || turler.All(t => y.TurIdleri.Contains(t)))
+                                      && (yil is null || y.Tarih?.Year == yil)).ToList();
+            return (uyan, ham.Count >= 18, $"“{sorgu}” için sonuçlar");
+        }
+
+        if (tip is null && turler.Count == 0 && yil is null)
+            return (await _tmdb.TrendlerAsync(null), false, "Bu hafta trend olanlar");
+
+        var tipler = tip is { } secili ? [secili] : new[] { MedyaTipi.Film, MedyaTipi.Dizi };
+        var parcalar = await Task.WhenAll(tipler.Select(t => _tmdb.KesfetAsync(t, turler, yil, sayfa)));
+        return (parcalar.SelectMany(p => p).OrderByDescending(y => y.Populerlik).ToList(),
+            parcalar.Any(p => p.Count >= 20), "Filtreye uyan yapımlar");
     }
 }

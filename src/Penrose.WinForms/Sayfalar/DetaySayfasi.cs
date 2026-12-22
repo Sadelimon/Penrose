@@ -229,13 +229,20 @@ public sealed partial class DetaySayfasi : SayfaTemeli
         var ilerleme = IlerlemeyiGoster();
         _durum.BolumlerDegisti(_dizi.TmdbId, _izlenenler);
 
-        // Bölüm işaretlemek (ya da biten diziden geri almak) diziyi "İzleniyor" yapar; yayınlanmış her şey izlendiyse ve dizi bittiyse "Bitti" öner.
-        var mevcut = _durum.Bul(_yapim.Anahtar)?.Kopya();
-        var isaretlendi = isaretle.Count > 0;
+        await BolumSonrasiKaydiGuncelleAsync(ilerleme, isaretlendi: isaretle.Count > 0, kaldirildi: kaldir.Count > 0);
+    }
+
+    /// <summary>
+    /// Bölüm işaretlemek (ya da biten diziden geri almak) diziyi "İzleniyor" yapar; bitmiş dizinin tüm bölümleri izlendiyse "Bitti" önerilir.
+    /// </summary>
+    private async Task BolumSonrasiKaydiGuncelleAsync(DiziIlerlemesi ilerleme, bool isaretlendi, bool kaldirildi)
+    {
+        var mevcut = _durum.Bul(_yapim!.Anahtar)?.Kopya();
         if (mevcut is null && !isaretlendi) return;   // listede olmayan dizide yalnız işaret kaldırıldı
         var kayit = mevcut ?? KutuphaneKaydi.Olustur(_yapim, UygulamaDurumu.SimdiMs);
-        kayit.Durum = IlerlemeHesaplayici.DurumuGuncelle(kayit.Durum, isaretlendi, kaldir.Count > 0);
-        if (isaretlendi && _dizi.BittiMi && ilerleme.Yayinlanan > 0 && ilerleme.Izlenen == ilerleme.Yayinlanan && kayit.Durum != IzlemeDurumu.Bitti
+        kayit.Durum = IlerlemeHesaplayici.DurumuGuncelle(kayit.Durum, isaretlendi, kaldirildi);
+        var hepsiIzlendi = _dizi!.BittiMi && ilerleme.Yayinlanan > 0 && ilerleme.Izlenen == ilerleme.Yayinlanan;
+        if (isaretlendi && hepsiIzlendi && kayit.Durum != IzlemeDurumu.Bitti
             && XtraMessageBox.Show(FindForm(), $"{_dizi.Baslik} dizisinin tüm bölümlerini izledin. \"Bitti\" olarak işaretlensin mi?",
                 "Tebrikler!", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             kayit.Durum = IzlemeDurumu.Bitti;
