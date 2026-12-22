@@ -280,7 +280,7 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 - `Tema/`: `PenroseTheme` (palet, yazı tipleri, DevExpress SVG paleti), `Ikonlar` (SVG)
 
 ### 4.2.2. İş Kuralları Modülü (`Penrose.Core`)
-- `IlerlemeHesaplayici`: izlenen/yayınlanan/toplam, sıradaki bölüm, "buraya kadar", "sezonu bitir"
+- `IlerlemeHesaplayici`: izlenen/yayınlanan/toplam, sıradaki bölüm, "buraya kadar" (öncesini işaretler, sonrasını kaldırır), "sezonu bitir"
 - `OneriMotoru`: skor = 2 × tohum katkısı + 1 × tür benzerliği + 0,5 × kalite; tohumlar puanı 7 ve üzeri olanlar ya da favoriler
 - `YeniBolumTespiti`: son kontrolden beri çıkan izlenmemiş bölümler (ilk açılışta son 7 gün), 60 günlük yaklaşanlar
 - `ProfilIstatistikleri`, `SureBicimi`, `TurkceEk` ("Dark'ı sevdiğin için" gibi Türkçe ek uyumu)
@@ -304,7 +304,7 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 # 5. DOĞRULAMA VE GEÇERLEME
 
 ## 5.1. Birim Testleri (xUnit)
-`dotnet test Penrose.slnx --filter "Kategori!=Canli"` → **112 test, hepsi başarılı.** Canlı TMDB testleri (`Kategori=Canli`, 2 test) ağ gerektirir.
+`dotnet test Penrose.slnx --filter "Kategori!=Canli"` → **123 test, hepsi başarılı.** Canlı TMDB testleri (`Kategori=Canli`, 2 test) ağ gerektirir.
 
 | Test sınıfı | Ne doğrulanıyor |
 |---|---|
@@ -345,7 +345,7 @@ C# hem nesne tabanlı programlamanın bütün araçlarını (soyut sınıf, kal�
 # 6. SONUÇ
 
 ## 6.1. Genel Değerlendirme
-Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üzerine bölüm düzeyinde takip, gerekçeli öneri, yeni bölüm bildirimi, takvim ve istatistik ekliyor. Arayüz tamamen DevExpress WinForms'a taşındı. İş kuralları arayüzden ayrıldı ve 112 birim testiyle güvence altına alındı.
+Penrose, önceki WPF sürümünün keşif ve liste özelliklerini koruyor ve üzerine bölüm düzeyinde takip, gerekçeli öneri, yeni bölüm bildirimi, takvim ve istatistik ekliyor. Arayüz tamamen DevExpress WinForms'a taşındı. İş kuralları arayüzden ayrıldı ve 123 birim testiyle güvence altına alındı.
 
 ## 6.2. Kısıtlar ve Eksiklikler
 - DevExpress lisansı deneme sürümünde. Açılışta DevExpress tanıtım penceresi ve derlemede `DX1000` uyarısı çıkar.

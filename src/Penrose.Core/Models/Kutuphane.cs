@@ -39,6 +39,14 @@ public sealed class KutuphaneKaydi
 
     public string Anahtar => $"{Tip.TmdbAdi()}_{TmdbId}";
 
+    /// <summary>Değişiklik kaydedilene kadar üzerinde çalışılacak bağımsız kopya.</summary>
+    public KutuphaneKaydi Kopya()
+    {
+        var k = (KutuphaneKaydi)MemberwiseClone();
+        k.TurIdleri = [.. TurIdleri];
+        return k;
+    }
+
     /// <summary>Liste ekranlarında poster kartı için hafif yapım nesnesi.</summary>
     public Yapim YapimOlustur() => Tip == MedyaTipi.Film
         ? new Film { TmdbId = TmdbId, Baslik = Baslik, PosterYolu = PosterYolu, TurIdleri = TurIdleri, SureDakika = SureDakika }

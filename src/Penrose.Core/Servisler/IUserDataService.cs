@@ -11,6 +11,9 @@ public interface IUserDataService
     Task<IReadOnlySet<BolumAnahtari>> IzlenenBolumlerAsync(int diziId, CancellationToken ct = default);
     Task<IReadOnlyDictionary<int, IReadOnlyDictionary<BolumAnahtari, long>>> TumBolumIzlemeleriAsync(CancellationToken ct = default);
     Task BolumleriIsaretleAsync(int diziId, IEnumerable<BolumAnahtari> bolumler, bool izlendi, CancellationToken ct = default);
+
+    /// <summary>İşaretleme ve kaldırmayı tek istekte yapar; yarım kalmış kayıt oluşmaz.</summary>
+    Task BolumleriGuncelleAsync(int diziId, IEnumerable<BolumAnahtari> isaretle, IEnumerable<BolumAnahtari> kaldir, CancellationToken ct = default);
     Task<long?> SonYeniBolumKontroluAsync(CancellationToken ct = default);
     Task SonYeniBolumKontroluYazAsync(long ms, CancellationToken ct = default);
     Task ProfilYazAsync(string eposta, string gorunenAd, CancellationToken ct = default);

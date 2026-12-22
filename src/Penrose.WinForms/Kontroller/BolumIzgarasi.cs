@@ -35,6 +35,9 @@ public sealed class BolumIzgarasi : Control
     /// <summary>(bölümler, izlendi) — çağıran kaydeder ve <see cref="Doldur"/> ile yeniler.</summary>
     public event Func<IReadOnlyList<BolumAnahtari>, bool, Task>? IsaretlemeIstendi;
 
+    /// <summary>İzleme konumu bu bölüme getirilsin (öncesi izlendi, sonrası izlenmedi).</summary>
+    public event Action<Bolum>? BurayaKadarIstendi;
+
     public BolumIzgarasi()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
@@ -51,7 +54,7 @@ public sealed class BolumIzgarasi : Control
         _menu.AddItem(_sezonuBitir);
         _izledim.ItemClick += (_, _) => Iste(b => [b.Anahtar], true);
         _izlemedim.ItemClick += (_, _) => Iste(b => [b.Anahtar], false);
-        _burayaKadar.ItemClick += (_, _) => Iste(b => IlerlemeHesaplayici.BurayaKadar(_sezonlar, b.Anahtar, _bugun), true);
+        _burayaKadar.ItemClick += (_, _) => { if (_menuBolumu is { } b) BurayaKadarIstendi?.Invoke(b); };
         _sezonuBitir.ItemClick += (_, _) => Iste(b => IlerlemeHesaplayici.SezonunTumu(_sezonlar.First(s => s.No == b.SezonNo), _bugun), true);
     }
 

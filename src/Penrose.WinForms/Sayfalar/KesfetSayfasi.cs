@@ -15,6 +15,7 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
     private readonly UygulamaDurumu _durum;
     private int _sayfa = 1;
     private int _istekNo;
+    private bool _ekleniyor;
 
     public KesfetSayfasi(ITmdbService tmdb, UygulamaDurumu durum, Navigasyon nav, GorselYukleyici gorseller)
     {
@@ -24,6 +25,7 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
         InitializeComponent();
         _bos.Gizle();
         _tip.SelectedIndex = 0;
+        _cubuk.Resize += (_, _) => CubuguSigdir();
         _yil.Properties.MaxValue = DateTime.Now.Year + 2;
         _izgara.Bagla(tmdb, gorseller);
         _izgara.Secildi += y => _ = nav.DetayaGitAsync(y);
@@ -38,10 +40,24 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
         _temizle.Click += (_, _) =>
         {
             _sorgu.Text = "";
-            _tip.SelectedIndex = 0;
-            _turler.SetEditValue(null);
-            _yil.EditValue = null;
+            SuzgecleriTemizle();
         };
+    }
+
+    /// <summary>Dar pencerede "Yıl" ve "Temizle" dışarıda kalmasın: arama ve tür kutuları daralır.</summary>
+    private void CubuguSigdir()
+    {
+        var sabit = _cubuk.Controls.Cast<Control>().Sum(c => c.Margin.Horizontal) + _tip.Width + _yil.Width + _temizle.Width;
+        var kalan = _cubuk.ClientSize.Width - sabit;
+        _turler.Width = Math.Clamp(kalan * 43 / 100, 120, 230);
+        _sorgu.Width = Math.Clamp(kalan - _turler.Width, 120, 300);
+    }
+
+    private void SuzgecleriTemizle()
+    {
+        _tip.SelectedIndex = 0;
+        _turler.SetEditValue(null);
+        _yil.EditValue = null;
     }
 
     public override string Baslik => "Keşfet";
@@ -54,6 +70,8 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
 
         if (parametre is string sorgu)
         {
+            // Üst aramadan gelindi: önceki süzgeçler sonucu gizlemesin.
+            SuzgecleriTemizle();
             _sorgu.Text = sorgu;
             _gecikme.Stop();
             await AraAsync(ekle: false);
@@ -73,8 +91,10 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
 
     private async Task AraAsync(bool ekle)
     {
+        if (ekle && _ekleniyor) return;   // düğmeye art arda basılınca sayfa atlanmasın
+        _ekleniyor = ekle;
         var no = ++_istekNo;
-        _sayfa = ekle ? _sayfa + 1 : 1;
+        var sayfa = ekle ? _sayfa + 1 : 1;
         var sorgu = _sorgu.Text.Trim();
         var tip = SeciliTip;
         var turler = SeciliTurler;
@@ -88,7 +108,7 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
             string baslik;
             if (sorgu.Length > 0)
             {
-                var ham = await _tmdb.AraAsync(sorgu, _sayfa);
+                var ham = await _tmdb.AraAsync(sorgu, sayfa);
                 dahaFazla = ham.Count >= 18;
                 sonuc = ham.Where(y => (tip is null || y.Tip == tip)
                                        && (turler.Count == 0 || turler.All(t => y.TurIdleri.Contains(t)))
@@ -104,13 +124,14 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
             else
             {
                 var tipler = tip is { } t ? [t] : new[] { MedyaTipi.Film, MedyaTipi.Dizi };
-                var parcalar = await Task.WhenAll(tipler.Select(t => _tmdb.KesfetAsync(t, turler, yil, _sayfa)));
+                var parcalar = await Task.WhenAll(tipler.Select(t => _tmdb.KesfetAsync(t, turler, yil, sayfa)));
                 sonuc = parcalar.SelectMany(p => p).OrderByDescending(y => y.Populerlik).ToList();
                 dahaFazla = parcalar.Any(p => p.Count >= 20);
                 baslik = "Filtreye uyan yapımlar";
             }
 
             if (no != _istekNo) return;   // daha yeni bir arama başladı
+            _sayfa = sayfa;
             _izgara.Doldur(sonuc, ekle);
             _izgara.DahaFazlaVar = dahaFazla;
             _ozet.Text = baslik;
@@ -125,6 +146,7 @@ public sealed partial class KesfetSayfasi : SayfaTemeli
         finally
         {
             if (!ekle) Yukleniyor(false);
+            if (no == _istekNo) _ekleniyor = false;
         }
     }
 }

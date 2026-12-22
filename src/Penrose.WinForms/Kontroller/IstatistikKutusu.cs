@@ -29,7 +29,7 @@ public sealed class IstatistikKutusu : Control
         using (var b = new System.Drawing.Drawing2D.LinearGradientBrush(ClientRectangle, PenroseTheme.Zemin2, PenroseTheme.Phthalo, 45f)) g.FillPath(b, yol);
         using (var k = new Pen(PenroseTheme.Cizgi)) g.DrawPath(k, yol);
         using var baslikF = PenroseTheme.Govde(10f);
-        using var degerF = PenroseTheme.Baslik(22f);
+        using var degerF = Cizim.Sigdir(g, _deger, PenroseTheme.Baslik, 22f, 12f, Width - 28);
         using var altF = PenroseTheme.Govde(9f);
         using var metin = new SolidBrush(PenroseTheme.Metin);
         using var ikincil = new SolidBrush(PenroseTheme.Ikincil);

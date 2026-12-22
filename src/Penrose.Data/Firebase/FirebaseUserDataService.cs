@@ -46,11 +46,15 @@ public sealed class FirebaseUserDataService(HttpClient http, PenroseAyarlari aya
         return sonuc;
     }
 
-    public Task BolumleriIsaretleAsync(int diziId, IEnumerable<BolumAnahtari> bolumler, bool izlendi, CancellationToken ct = default)
+    public Task BolumleriIsaretleAsync(int diziId, IEnumerable<BolumAnahtari> bolumler, bool izlendi, CancellationToken ct = default) =>
+        izlendi ? BolumleriGuncelleAsync(diziId, bolumler, [], ct) : BolumleriGuncelleAsync(diziId, [], bolumler, ct);
+
+    public Task BolumleriGuncelleAsync(int diziId, IEnumerable<BolumAnahtari> isaretle, IEnumerable<BolumAnahtari> kaldir, CancellationToken ct = default)
     {
         var simdi = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         var govde = new JsonObject();
-        foreach (var b in bolumler) govde[b.FirebaseAdi] = izlendi ? JsonValue.Create(simdi) : null;
+        foreach (var b in isaretle) govde[b.FirebaseAdi] = simdi;
+        foreach (var b in kaldir) govde[b.FirebaseAdi] = null;
         return govde.Count == 0
             ? Task.CompletedTask
             : IstekAsync(HttpMethod.Patch, FirebaseYollari.DiziBolumleri(Uid, diziId), govde.ToJsonString(), ct);

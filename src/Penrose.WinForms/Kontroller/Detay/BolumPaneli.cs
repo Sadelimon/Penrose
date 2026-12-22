@@ -46,7 +46,8 @@ public sealed class BolumPaneli : Control
 
     public void Goster(Bolum? bolum, bool izlendi, bool yayinda)
     {
-        var degisti = bolum?.Anahtar != _bolum?.Anahtar;
+        // Görsel yolu da karşılaştırılır: iki farklı dizinin S1B1 bölümü aynı anahtara sahiptir.
+        var degisti = !AyniGorsel(bolum, _bolum);
         _bolum = bolum;
         _izlendi = izlendi;
         _izle.Text = izlendi ? "İzlenmedi yap" : "✓ İzledim";
@@ -56,10 +57,12 @@ public sealed class BolumPaneli : Control
         Invalidate();
     }
 
+    private static bool AyniGorsel(Bolum? a, Bolum? b) => a?.Anahtar == b?.Anahtar && a?.GorselYolu == b?.GorselYolu;
+
     private async Task YukleAsync(Bolum b)
     {
         var r = await _gorseller.YukleAsync(_tmdb.GorselUrl(b.GorselYolu, "w300"));
-        if (_bolum?.Anahtar == b.Anahtar && !IsDisposed) { _gorsel = r; Invalidate(); }
+        if (AyniGorsel(_bolum, b) && !IsDisposed) { _gorsel = r; Invalidate(); }
     }
 
     protected override void OnLayout(LayoutEventArgs e)

@@ -111,6 +111,17 @@ public class FirebaseUserDataServiceTests
     }
 
     [Fact]
+    public async Task BolumleriGuncelle_isaretleme_ve_kaldirmayi_tek_PATCH_ile_yapar()
+    {
+        var (s, http) = Servis(_ => SahteHttp.Json("{}"));
+        await s.BolumleriGuncelleAsync(7, isaretle: [new(1, 1)], kaldir: [new(1, 2), new(2, 1)]);
+        await s.BolumleriGuncelleAsync(7, [], []);
+
+        Assert.Single(http.Istekler);
+        Assert.Matches("^\\{\"s1_e1\":\\d{13},\"s1_e2\":null,\"s2_e1\":null\\}$", http.Govdeler[0]);
+    }
+
+    [Fact]
     public async Task IzlenenBolumler_ve_TumIzlemeler_okunur()
     {
         var (s, _) = Servis(r => r.RequestUri!.AbsolutePath.EndsWith("tv_7.json")

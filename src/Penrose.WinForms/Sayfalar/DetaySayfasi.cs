@@ -38,9 +38,10 @@ public sealed partial class DetaySayfasi : SayfaTemeli
         _benzerler.Bagla(tmdb, gorseller);
 
         _izgara.BolumSecildi += b => BolumPaneliniGuncelle(b);
-        _izgara.IsaretlemeIstendi += (liste, izlendi) => IsaretleAsync(liste, izlendi);
-        _bolumPaneli.IzleTiklandi += (b, izlendi) => _ = IsaretleAsync([b.Anahtar], izlendi);
-        _bolumPaneli.BurayaKadarTiklandi += b => _ = IsaretleAsync(IlerlemeHesaplayici.BurayaKadar(_dizi!.Sezonlar, b.Anahtar, Bugun), true);
+        _izgara.IsaretlemeIstendi += (liste, izlendi) => izlendi ? IsaretleAsync(liste, []) : IsaretleAsync([], liste);
+        _izgara.BurayaKadarIstendi += b => _ = BurayaKadarAsync(b);
+        _bolumPaneli.IzleTiklandi += (b, izlendi) => _ = izlendi ? IsaretleAsync([b.Anahtar], []) : IsaretleAsync([], [b.Anahtar]);
+        _bolumPaneli.BurayaKadarTiklandi += b => _ = BurayaKadarAsync(b);
         _izgara.Resize += (_, _) => BolumAlaniniYerlestir();
         _benzerler.Secildi += y => _ = _nav.DetayaGitAsync(y);
         _kaydirma.Resize += (_, _) => Genislikleri();
@@ -67,13 +68,21 @@ public sealed partial class DetaySayfasi : SayfaTemeli
     {
         var w = IcGenislik;
         _baslik.Width = w;
-        _ozet.Width = Math.Min(w - 4, 980);
+        OzetiBoyutla();
         _ilerlemeCubugu.Width = Math.Min(w - 4, 600);
         _bolumAlani.Width = w;
         _oyuncular.Width = w;
         _benzerler.Width = w;
         _izgara.Width = w - BolumPaneli.Genislik - 24;
         BolumAlaniniYerlestir();
+    }
+
+    /// <summary>Özet, sayfa genişliğinde satır kaydırır; yüksekliği metne göre ayarlanır.</summary>
+    private void OzetiBoyutla()
+    {
+        var w = Math.Min(IcGenislik - 4, 980);
+        var olcu = TextRenderer.MeasureText(_ozet.Text, _ozet.Appearance.Font, new Size(w - 6, 0), TextFormatFlags.WordBreak);
+        _ozet.Size = new Size(w, olcu.Height + 4);
     }
 
     private void BolumAlaniniYerlestir()
@@ -110,6 +119,7 @@ public sealed partial class DetaySayfasi : SayfaTemeli
             _ = _baslik.DoldurAsync(detay);
             EylemleriDoldur();
             _ozet.Text = string.IsNullOrWhiteSpace(detay.Yapim.Ozet) ? "Bu yapım için özet bulunmuyor." : detay.Yapim.Ozet;
+            OzetiBoyutla();
 
             var diziMi = _dizi is not null;
             _bolumlerBaslik.Visible = _ilerlemeEtiket.Visible = _ilerlemeCubugu.Visible = _bolumAlani.Visible = diziMi;
@@ -187,32 +197,45 @@ public sealed partial class DetaySayfasi : SayfaTemeli
     private async Task KaydiDegistirAsync(Action<KutuphaneKaydi> degistir, IzlemeDurumu varsayilan)
     {
         if (_yapim is null) return;
-        var kayit = _durum.Bul(_yapim.Anahtar) ?? KutuphaneKaydi.Olustur(_yapim, UygulamaDurumu.SimdiMs);
+        var kayit = _durum.Bul(_yapim.Anahtar)?.Kopya() ?? KutuphaneKaydi.Olustur(_yapim, UygulamaDurumu.SimdiMs);   // kopya: kayıt başarısızsa eski hâl kalır
         kayit.Durum ??= varsayilan;
         degistir(kayit);
         await GuvenliAsync(() => _durum.KaydetAsync(kayit));
         EylemleriDoldur();
     }
 
-    private async Task IsaretleAsync(IReadOnlyList<BolumAnahtari> liste, bool izlendi)
+    private async Task BurayaKadarAsync(Bolum b)
     {
-        if (_dizi is not { } dizi || _yapim is not { } yapim || liste.Count == 0) return;
+        if (_dizi is not { } dizi) return;
+        var d = IlerlemeHesaplayici.BurayaKadarDegisikligi(dizi.Sezonlar, b.Anahtar, _izlenenler, Bugun);
+        await IsaretleAsync(d.Isaretle, d.Kaldir);
+    }
+
+    private async Task IsaretleAsync(IReadOnlyList<BolumAnahtari> isaretle, IReadOnlyList<BolumAnahtari> kaldir)
+    {
+        // Zaten izlenmiş bölüm yeniden yazılmaz: izlenme tarihi korunur.
+        isaretle = isaretle.Where(a => !_izlenenler.Contains(a)).ToList();
+        if (_dizi is not { } dizi || _yapim is not { } yapim || isaretle.Count + kaldir.Count == 0) return;
         var surum = _surum;
-        var tamam = await GuvenliAsync(() => _veri.BolumleriIsaretleAsync(dizi.TmdbId, liste, izlendi));
+        var tamam = await GuvenliAsync(() => _veri.BolumleriGuncelleAsync(dizi.TmdbId, isaretle, kaldir));
         if (!tamam) return;
         if (surum != _surum || !ReferenceEquals(dizi, _dizi))
             return;   // bu arada başka bir yapıma geçildi: kayıt sunucuda, ekrandaki (yeni) diziye dokunma
 
-        foreach (var a in liste) { if (izlendi) _izlenenler.Add(a); else _izlenenler.Remove(a); }
+        _izlenenler.UnionWith(isaretle);
+        _izlenenler.ExceptWith(kaldir);
         _izgara.Doldur(_dizi.Sezonlar, _izlenenler, Bugun);
         BolumPaneliniGuncelle(_izgara.Secili);
         var ilerleme = IlerlemeyiGoster();
         _durum.BolumlerDegisti(_dizi.TmdbId, _izlenenler);
 
-        // Bölüm işaretlemek diziyi "İzleniyor" yapar; yayınlanmış her şey izlendiyse ve dizi bittiyse "Bitti" öner.
-        var kayit = _durum.Bul(_yapim.Anahtar) ?? KutuphaneKaydi.Olustur(_yapim, UygulamaDurumu.SimdiMs);
-        if (izlendi && kayit.Durum is null or IzlemeDurumu.Izlenecek) kayit.Durum = IzlemeDurumu.Izleniyor;
-        if (izlendi && _dizi.BittiMi && ilerleme.Yayinlanan > 0 && ilerleme.Izlenen == ilerleme.Yayinlanan && kayit.Durum != IzlemeDurumu.Bitti
+        // Bölüm işaretlemek (ya da biten diziden geri almak) diziyi "İzleniyor" yapar; yayınlanmış her şey izlendiyse ve dizi bittiyse "Bitti" öner.
+        var mevcut = _durum.Bul(_yapim.Anahtar)?.Kopya();
+        var isaretlendi = isaretle.Count > 0;
+        if (mevcut is null && !isaretlendi) return;   // listede olmayan dizide yalnız işaret kaldırıldı
+        var kayit = mevcut ?? KutuphaneKaydi.Olustur(_yapim, UygulamaDurumu.SimdiMs);
+        kayit.Durum = IlerlemeHesaplayici.DurumuGuncelle(kayit.Durum, isaretlendi, kaldir.Count > 0);
+        if (isaretlendi && _dizi.BittiMi && ilerleme.Yayinlanan > 0 && ilerleme.Izlenen == ilerleme.Yayinlanan && kayit.Durum != IzlemeDurumu.Bitti
             && XtraMessageBox.Show(FindForm(), $"{_dizi.Baslik} dizisinin tüm bölümlerini izledin. \"Bitti\" olarak işaretlensin mi?",
                 "Tebrikler!", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             kayit.Durum = IzlemeDurumu.Bitti;

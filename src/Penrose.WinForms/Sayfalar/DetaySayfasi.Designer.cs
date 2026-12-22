@@ -164,7 +164,7 @@ namespace Penrose.WinForms.Sayfalar
             this._ozet.Appearance.Options.UseForeColor = true;
             this._ozet.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this._ozet.Appearance.Options.UseTextOptions = true;
-            this._ozet.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+            this._ozet.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             this._ozet.Margin = new System.Windows.Forms.Padding(2, 0, 0, 22);
             this._ozet.Size = new System.Drawing.Size(980, 20);
             this._ozet.Text = "Yapımın özeti burada görünür.";

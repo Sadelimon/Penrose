@@ -17,7 +17,7 @@ public sealed class TakipIslemleri(TakipServisi takip, UygulamaDurumu durum)
         {
             var yeni = await takip.SiradakiniIzleAsync(d, Bugun);
             durum.BolumlerDegisti(d.Dizi.TmdbId, yeni.Izlenenler);
-            var kayit = durum.Bul(d.Kayit.Anahtar) ?? d.Kayit;
+            var kayit = (durum.Bul(d.Kayit.Anahtar) ?? d.Kayit).Kopya();
             if (kayit.Durum is null or IzlemeDurumu.Izlenecek) kayit.Durum = IzlemeDurumu.Izleniyor;
             await durum.KaydetAsync(kayit);   // Guncellenme tazelenir (sıralama için)
             return yeni with { Kayit = kayit };

@@ -7,6 +7,18 @@ namespace Penrose.WinForms.Kontroller;
 /// <summary>Özel çizim yardımcıları.</summary>
 public static class Cizim
 {
+    /// <summary>Metin tek satırda sığana kadar punto küçültülmüş yazı tipi (en az <paramref name="enKucuk"/>).</summary>
+    public static Font Sigdir(Graphics g, string metin, Func<float, Font> yaziTipi, float punto, float enKucuk, float genislik)
+    {
+        var f = yaziTipi(punto);
+        while (punto > enKucuk && g.MeasureString(metin, f).Width > genislik)
+        {
+            f.Dispose();
+            f = yaziTipi(punto = Math.Max(enKucuk, punto - 1));
+        }
+        return f;
+    }
+
     public static GraphicsPath Yuvarlak(RectangleF r, float yaricap)
     {
         var p = new GraphicsPath();

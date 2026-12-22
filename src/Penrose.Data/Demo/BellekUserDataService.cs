@@ -104,12 +104,15 @@ public sealed class BellekUserDataService : IUserDataService
             _bolumler.Where(x => !x.Value.IsEmpty)
                 .ToDictionary(x => x.Key, x => (IReadOnlyDictionary<BolumAnahtari, long>)x.Value.ToDictionary()));
 
-    public Task BolumleriIsaretleAsync(int diziId, IEnumerable<BolumAnahtari> bolumler, bool izlendi, CancellationToken ct = default)
+    public Task BolumleriIsaretleAsync(int diziId, IEnumerable<BolumAnahtari> bolumler, bool izlendi, CancellationToken ct = default) =>
+        izlendi ? BolumleriGuncelleAsync(diziId, bolumler, [], ct) : BolumleriGuncelleAsync(diziId, [], bolumler, ct);
+
+    public Task BolumleriGuncelleAsync(int diziId, IEnumerable<BolumAnahtari> isaretle, IEnumerable<BolumAnahtari> kaldir, CancellationToken ct = default)
     {
         var d = _bolumler.GetOrAdd(diziId, _ => new());
         var simdi = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        foreach (var b in bolumler)
-            if (izlendi) d[b] = simdi; else d.TryRemove(b, out _);
+        foreach (var b in isaretle) d[b] = simdi;
+        foreach (var b in kaldir) d.TryRemove(b, out _);
         return Task.CompletedTask;
     }
 

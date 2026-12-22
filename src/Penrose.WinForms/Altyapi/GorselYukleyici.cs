@@ -66,12 +66,23 @@ public sealed class GorselYukleyici(HttpClient http)
             {
                 veri = await http.GetByteArrayAsync(url);
                 Directory.CreateDirectory(_klasor);
-                await File.WriteAllBytesAsync(dosya, veri);
+                // Önce geçici dosyaya: uygulama indirme sırasında kapanırsa önbellekte yarım görsel kalmaz.
+                var gecici = $"{dosya}.{Guid.NewGuid():N}.tmp";
+                await File.WriteAllBytesAsync(gecici, veri);
+                File.Move(gecici, dosya, overwrite: true);
             }
-            using var ms = new MemoryStream(veri);
-            return new Bitmap(Image.FromStream(ms));
+            try
+            {
+                using var ms = new MemoryStream(veri);
+                return new Bitmap(Image.FromStream(ms));
+            }
+            catch (ArgumentException)
+            {
+                File.Delete(dosya);   // bozuk önbellek: sonraki istekte yeniden indirilir
+                return null;
+            }
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or ArgumentException)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or UnauthorizedAccessException)
         {
             return null;
         }

@@ -69,6 +69,59 @@ public class IlerlemeTests
     }
 
     [Fact]
+    public void BurayaKadar_geri_alinca_sonraki_izlenenler_kaldirilir()
+    {
+        var sonuc = IlerlemeHesaplayici.BurayaKadarDegisikligi(
+            OrnekDizi(), new BolumAnahtari(1, 1), Izlenen((1, 1), (1, 2), (1, 3), (2, 1)), Bugun);
+
+        Assert.Empty(sonuc.Isaretle);
+        Assert.Equal(Izlenen((1, 2), (1, 3), (2, 1)), sonuc.Kaldir.ToHashSet());
+    }
+
+    [Fact]
+    public void BurayaKadar_yalniz_eksikleri_isaretler_eski_tarihler_korunur()
+    {
+        var sonuc = IlerlemeHesaplayici.BurayaKadarDegisikligi(
+            OrnekDizi(), new BolumAnahtari(1, 3), Izlenen((1, 1), (2, 1)), Bugun);
+
+        Assert.Equal(Izlenen((1, 2), (1, 3)), sonuc.Isaretle.ToHashSet());
+        Assert.Equal(Izlenen((2, 1)), sonuc.Kaldir.ToHashSet());
+    }
+
+    [Fact]
+    public void BurayaKadar_ozel_bolumlere_dokunmaz()
+    {
+        var sonuc = IlerlemeHesaplayici.BurayaKadarDegisikligi(
+            OrnekDizi(), new BolumAnahtari(1, 1), Izlenen((0, 2), (1, 1)), Bugun);
+
+        Assert.Empty(sonuc.Isaretle);
+        Assert.Empty(sonuc.Kaldir);
+    }
+
+    [Theory]
+    [InlineData(null, true, false, IzlemeDurumu.Izleniyor)]
+    [InlineData(IzlemeDurumu.Izlenecek, true, false, IzlemeDurumu.Izleniyor)]
+    [InlineData(IzlemeDurumu.Bitti, false, true, IzlemeDurumu.Izleniyor)]
+    [InlineData(IzlemeDurumu.Bitti, true, false, IzlemeDurumu.Bitti)]
+    [InlineData(IzlemeDurumu.Birakildi, false, true, IzlemeDurumu.Birakildi)]
+    [InlineData(null, false, true, null)]
+    public void BolumDegisince_dizi_durumu(IzlemeDurumu? once, bool isaretlendi, bool kaldirildi, IzlemeDurumu? beklenen) =>
+        Assert.Equal(beklenen, IlerlemeHesaplayici.DurumuGuncelle(once, isaretlendi, kaldirildi));
+
+    [Fact]
+    public void Kayit_kopyasi_asil_kaydi_degistirmez()
+    {
+        var asil = new KutuphaneKaydi { TmdbId = 1, Tip = MedyaTipi.Dizi, Puan = 8, TurIdleri = [18] };
+        var kopya = asil.Kopya();
+        kopya.Puan = 3;
+        kopya.TurIdleri.Add(35);
+
+        Assert.Equal(8, asil.Puan);
+        Assert.Equal([18], asil.TurIdleri);
+        Assert.Equal(asil.Anahtar, kopya.Anahtar);
+    }
+
+    [Fact]
     public void SezonunTumu_yalniz_yayinlanmislari_dondurur()
     {
         var sonuc = IlerlemeHesaplayici.SezonunTumu(OrnekDizi()[2], Bugun);
